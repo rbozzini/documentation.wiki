@@ -1,8 +1,8 @@
 # Piccola guida ai comandi Git
 
 - [Piccola guida ai comandi Git](#piccola-guida-ai-comandi-git)
-  * [Alias utili](#alias-utili)
   * [Personalizzare i comandi](#personalizzare-i-comandi)
+  * [Alias utili](#alias-utili)
   * [Lavorare con il repository locale: add, commit, stash](#lavorare-con-il-repository-locale--add--commit--stash)
     + [Add](#add)
     + [Commit](#commit)
@@ -15,6 +15,7 @@
   * [Riscrivere la storia](#riscrivere-la-storia)
     + [Amend](#amend)
     + [Rebase](#rebase)
+    + [Git relog](#git-relog)
   * [Cherry pick](#cherry-pick)
   * [Log](#log)
     + [Opzioni applicabili](#opzioni-applicabili)
@@ -24,18 +25,9 @@
     + [Installazione](#installazione)
     + [Inizializzazione](#inizializzazione)
     + [Workflow](#workflow)
-    + [Riferimenti](#riferimenti)
+  * [Riferimenti](#riferimenti)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
-
-## Alias utili
-
-| alias | comando | descrizione |
-| --- | --- | --- |
-| `git staged` | `git ls-files --abbrev --stage` | Elenco file nello stage |
-| `git mylog` | `git log --oneline --format=format:'%C(yellow)%h%C(reset) %C(magenta)%<(20)%an%C(reset) %C(cyan)%ai%C(reset) %C(yellow)%d%C(reset)  %s'` | History. Opzioni:<br>`git mylog -10`  Mostra i 10 commit più recenti.<br>`git mylog --graph`  Mostra il grafo.<br>`git mylog --name-status`  Visualizza per ogni commit i file coinvolti con il loro stato. |
-| `git files [hash]` | `git diff-tree --name-status -r` | Elenco file inclusi in un commit con indicazione dello stato. Es: `git files 126ecfb2` |
-| `git puff` | `git pull --ff-only` | Esegue il pull solo se non presenta conflitti. |
 
 ## Personalizzare i comandi
 
@@ -60,13 +52,21 @@ Oppure si può aggiungere direttamente l'alias nel file `/home/[user]/.gitconfig
     [alias]
         staged = ls-files --abbrev --stage
 
+## Alias utili
+
+| alias | comando | descrizione |
+| --- | --- | --- |
+| `git staged` | `git ls-files --abbrev --stage` | Elenco file nello stage |
+| `git mylog` | `git log --oneline --format=format:'%C(yellow)%h%C(reset) %C(magenta)%<(20)%an%C(reset) %C(cyan)%ai%C(reset) %C(yellow)%d%C(reset)  %s'` | History. Opzioni:<br>`git mylog -10`  Mostra i 10 commit più recenti.<br>`git mylog --graph`  Mostra il grafo.<br>`git mylog --name-status`  Visualizza per ogni commit i file coinvolti con il loro stato. |
+| `git files [hash]` | `git diff-tree --name-status -r` | Elenco file inclusi in un commit con indicazione dello stato. Es: `git files 126ecfb2` |
+| `git puff` | `git pull --ff-only` | Esegue il pull solo se non presenta conflitti. |
+
+
 ## Lavorare con il repository locale: add, commit, stash
 
 ### Add
 
 Aggiunge uno o più file all'indice (stage).
-
-Inserisce in stage tutti i file, *untracked* (non ancora presenti nell'indice), *eliminati* e *modificati*:
 
 | cmd | descr |
 | --- | --- |
@@ -78,8 +78,6 @@ Inserisce in stage tutti i file, *untracked* (non ancora presenti nell'indice), 
 
 Preleva i file nello stage e li predispone al commit. Il commit è figlio direttamente di HEAD.
 
-git commit -am "Messaggio"
-
 | cmd | descr |
 | --- | --- |
 | `git commit -m "Messaggio"` | Include nel commit tutti i file presenti nello stage e assegna il messaggio. |
@@ -90,7 +88,7 @@ git commit -am "Messaggio"
 
 ### Stash
 
-Permette di riporre temporaneamente le proprie modifiche per recuperarle succesivamente. Può essere utile ad esempio se mentre abbiamo una attività in corso dobbiamo momentaneamente spostarci su un'altra attività ma non siamo pronti per committare.
+Permette di riporre temporaneamente le proprie modifiche per recuperarle successivamente. Può essere utile ad esempio quando abbiamo una attività in corso e dobbiamo momentaneamente spostarci su un'altra attività ma non siamo pronti per committare.
 
 Lo stash **è applicato**:
 
@@ -123,9 +121,9 @@ Se le modifiche ai file del branch confliggono con le modifiche presenti nello s
 
 ## Cosa sono i git fast forwards
 
-Git esegue un **fast forward** quando un branch rientra nel master (`git merge branch`) senza che quest'ultimo abbia introdotto modifiche rispetto all'istante del distacco del branch. Git riconosce questa particolare situazione e si limita a spostare in avanti il puntatore del master al commit del branch, senza eseguire alcun merge. A questo punto è possibile eliminare il branch.
+Git esegue un **fast forward** quando un branch rientra in un altro branch (`git merge branch`, ad esempio quando una feature branch rientra nel develop) senza che quest'ultimo abbia introdotto modifiche rispetto all'istante del distacco del branch. Git riconosce questa particolare situazione e si limita a spostare in avanti il puntatore del master al commit del branch, senza eseguire alcun merge. A questo punto è possibile eliminare il branch.
 
-Dobbiamo eseguire una hotfix sulla versione in produzione (master) e al momento stiamo lavorando sul ramo develop. Ci spostiamo sul master (`git checkout master`) e definiamo un branch di hotfix:
+Ad esempio dobbiamo eseguire una hotfix sulla versione in produzione (master) e al momento stiamo lavorando sul ramo develop. Ci spostiamo sul master (`git checkout master`) e definiamo un branch di hotfix:
 
     git checkout -b 'hotfix'
 
@@ -202,13 +200,17 @@ Permette di riordinare i commit.
 
 Un utilizzo tipico consiste nel ripulire la history di un feature branch prima di rientrare in develop. Consente di eliminare commit obsoleti, o collassare insieme commit ininfluenti.
 
+### Git relog
+
+to be done!
+
 ## Cherry pick
 
 `git cerry-pick` è un comando utile, ma non è da considerarsi una *best practice*. E' sempre preferibile un normale merge. In alcune rare situazioni, il comando **cherry-pic** è necessario:
 
 - **Team collaboration**: in alcune situazioni è possibile che vi sia codice replicato in diversi contesti (ad esempio: una stessa struttura dati condivisa tra backend e forntend). E' possibile quindi riportare lo stesso commit in ambiti diversi.
-- **Bug hotfixes**: se si presenta un bug in produzione, si avvia un branch feature per il risolvere il problema. Può capitare di riscontrare un altro bug. Con cherry-pick è possibile riportare immediatamente la modifica sul branch master per evitare che si propaghi da altri clienti |
-- **Undoing changes and restoring lost commits**: un brach feature viene abbandonato e mai mergiato. Git non perde però memoria dei commit effettuati ed è possibile prolevarli in modo selettivo per urilizzarli in un nuovo branch |
+- **Bug hotfixes**: se si presenta un bug in produzione, si avvia un branch feature per il risolvere il problema. Può capitare di riscontrare un altro bug. Con cherry-pick è possibile riportare immediatamente la modifica sul branch master per evitare che si propaghi da altri clienti.
+- **Undoing changes and restoring lost commits**: un brach feature viene abbandonato e mai mergiato. Git non perde però memoria dei commit effettuati ed è possibile prolevarli in modo selettivo per urilizzarli in un nuovo branch.
 
 | cmd | descr |
 | --- | --- |
