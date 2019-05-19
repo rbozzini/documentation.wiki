@@ -268,7 +268,7 @@ Cancellare un branch localmente e sul remote:
 | SO | Commando | Note |
 | --- | --- | --- |
 | Linux | `apt-get install git-flow` |  |
-| Windows | `wget -q -O - --no-check-certificate https://raw.github.com/petervanderdoes/gitflow-avh/develop/contrib/gitflow-installer.sh install stable | bash` | Necessari wget e util-linux |
+| Windows | `wget -q -O - --no-check-certificate https://raw.github.com/petervanderdoes/gitflow-avh/develop/contrib/gitflow-installer.sh install stable bash` | Necessari wget e util-linux |
 
 ### Inizializzazione
 
@@ -306,6 +306,6 @@ Dettaglio dei comandi per lavorare con i branch non permanenti:
 
 ### Riferimenti
 
-(A successful Git branching model)[https://nvie.com/posts/a-successful-git-branching-model/] (Qui c'è lo schema descrittivo definitivo)
-(Quick guide)[https://danielkummer.github.io/git-flow-cheatsheet/]
-(Tutorial)[https://it.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow] 
+(A successful Git branching model)[https://nvie.com/posts/a-successful-git-branching-model/] (Qui c'è lo schema descrittivo definitivo). 
+(Quick guide)[https://danielkummer.github.io/git-flow-cheatsheet/]. 
+(Tutorial)[https://it.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow]. 
