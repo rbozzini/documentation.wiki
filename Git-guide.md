@@ -307,6 +307,6 @@ Dettaglio dei comandi per lavorare con i branch non permanenti:
 ## Riferimenti
 
 
-[A successful Git branching model](https://nvie.com/posts/a-successful-git-branching-model/). 
-[Quick guide](https://danielkummer.github.io/git-flow-cheatsheet/). 
-[Tutorial](https://it.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow). 
+- [A successful Git branching model](https://nvie.com/posts/a-successful-git-branching-model/). 
+- [Quick guide](https://danielkummer.github.io/git-flow-cheatsheet/). 
+- [Tutorial](https://it.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow). 
