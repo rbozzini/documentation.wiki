@@ -25,7 +25,7 @@
     + [Installazione](#installazione)
     + [Inizializzazione](#inizializzazione)
     + [Workflow](#workflow)
-  * [Riferimenti](#riferimenti)
+    + [Riferimenti](#riferimenti)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
@@ -306,7 +306,7 @@ Dettaglio dei comandi per lavorare con i branch non permanenti:
 | **hotfix** | `git flow hotfix start 2.5.0.1` |  - `git checkout master`<br>- `git checkout -b hotfix/2.5.0.1` |  | Nuovo branch di hotfix |
 |  | `git flow hotfix finish 2.5.0.1` | - `git checkout master`<br>- `git merge hotfix_branch hotfix/2.5.0.1`<br>- `git checkout develop`<br>- `git merge hotfix_branch hotfix/2.5.0.1`<br>- `git branch -Dhotfix/2.5.0.1`  |  | Chi8usura del branch di hotfix con merge in master e develo. |
 
-## Riferimenti
+### Riferimenti
 
 
 - [A successful Git branching model](https://nvie.com/posts/a-successful-git-branching-model/). 
