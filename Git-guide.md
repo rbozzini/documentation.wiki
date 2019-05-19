@@ -1,0 +1,311 @@
+# Piccola guida ai comandi Git
+
+- [Piccola guida ai comandi Git](#piccola-guida-ai-comandi-git)
+  * [Alias utili](#alias-utili)
+  * [Personalizzare i comandi](#personalizzare-i-comandi)
+  * [Lavorare con il repository locale: add, commit, stash](#lavorare-con-il-repository-locale--add--commit--stash)
+    + [Add](#add)
+    + [Commit](#commit)
+    + [Stash](#stash)
+  * [Cosa sono i git fast forwards](#cosa-sono-i-git-fast-forwards)
+  * [Lavorare con il repository remoto: git fetch, push, pull](#lavorare-con-il-repository-remoto--git-fetch--push--pull)
+    + [push](#push)
+    + [pull/fetch](#pull-fetch)
+  * [Integrazione tra branch: rebase](#integrazione-tra-branch--rebase)
+  * [Riscrivere la storia](#riscrivere-la-storia)
+    + [Amend](#amend)
+    + [Rebase](#rebase)
+  * [Cherry pic](#cherry-pic)
+  * [Log](#log)
+    + [Opzioni applicabili](#opzioni-applicabili)
+  * [Remote](#remote)
+  * [Branch](#branch)
+  * [GitFlow](#gitflow)
+    + [Installazione](#installazione)
+    + [Inizializzazione](#inizializzazione)
+    + [Workflow](#workflow)
+    + [Riferimenti](#riferimenti)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+## Alias utili
+
+| alias | comando | descrizione |
+| --- | --- | --- |
+| `git staged` | `git ls-files --abbrev --stage` | Elenco file nello stage |
+| `git mylog` | `git log --oneline --format=format:'%C(yellow)%h%C(reset) %C(magenta)%<(20)%an%C(reset) %C(cyan)%ai%C(reset) %C(yellow)%d%C(reset)  %s'` | History. Opzioni:<br>`git mylog -10`  Mostra i 10 commit più recenti.<br>`git mylog --graph`  Mostra il grafo.<br>`git mylog --name-status`  Visualizza per ogni commit i file coinvolti con il loro stato. |
+| `git files [hash]` | `git diff-tree --name-status -r` | Elenco file inclusi in un commit con indicazione dello stato. Es: `git files 126ecfb2` |
+| `git puff` | `git pull --ff-only` | Esegue il pull solo se non presenta conflitti. |
+
+## Personalizzare i comandi
+
+E' possibile definire un **alias** per un comando complesso con un nome per semplificarne l'utilizzo:
+
+    git config --global alias.<alias_comando> "<comando git>"
+
+Esempio (shortcut per avere l'elenco dei file in stage):
+
+    git config --global alias.staged "git ls-files --abbrev --stage"
+
+A questo punto il comando con alias:
+
+    git staged
+
+equivale a:
+
+    git ls-files --abbrev --stage
+
+Oppure si può aggiungere direttamente l'alias nel file `/home/[user]/.gitconfig` (`C:/Users/[user]/.gitconfig` su Windows):
+
+    [alias]
+        staged = ls-files --abbrev --stage
+
+## Lavorare con il repository locale: add, commit, stash
+
+### Add
+
+Aggiunge uno o più file all'indice (stage).
+
+Inserisce in stage tutti i file, *untracked* (non ancora presenti nell'indice), *eliminati* e *modificati*:
+
+| cmd | descr |
+| --- | --- |
+| `git add -A` | Inserisce in stage tutti i file, *untracked* (non ancora presenti nell'indice), *eliminati* e *modificati* |
+| `git add .` | Inserisce in stage tutti i file, *untracked* (non ancora presenti nell'indice) e *modificati*. NON inserisce gli *eliminati* |
+| `git add -u` | Inserisce in stage tutti i file, *eliminati* e *modificati*. NON inserisce gli *untracked*. |
+
+### Commit
+
+Preleva i file nello stage e li predispone al commit. Il commit è figlio direttamente di HEAD.
+
+git commit -am "Messaggio"
+
+| cmd | descr |
+| --- | --- |
+| `git commit -m "Messaggio"` | Include nel commit tutti i file presenti nello stage e assegna il messaggio. |
+| `git commit -am "Messaggio"` | Include nel commit tutti i file *tracked*, ovvero i file già inseriti nell'indice (modificati o cancellati): non prende in considerazione i file non presenti nell'indice (ovvero non ancora noti a git) |
+| `git commit --amend` | Per aggiungere/togliere/modificare file al commit precedente. |
+
+[Fare i giocolieri con i commit](https://get-git.readthedocs.io/it/latest/obiettivo_4.html)
+
+### Stash
+
+Permette di riporre temporaneamente le proprie modifiche per recuperarle succesivamente. Può essere utile ad esempio se mentre abbiamo una attività in corso dobbiamo momentaneamente spostarci su un'altra attività ma non siamo pronti per committare.
+
+Lo stash **è applicato**:
+
+- alle modifiche a file presenti nella staged area
+- alle modifiche a file nella working dir ma già presenti nella staged area
+
+Lo stash **NON è applicato**:
+
+- a nuovi file nella working dir non ancora presenti nella staged area
+- a file nella ignored list
+
+| cmd | descr |
+| --- | --- |
+| `git stash` | Sposta tutto ciò che è **uncommitted** (sia file **staged** che **unstaged**) nello stash. E' quindi possobile continuare a lavorare eseguendo modifiche, commit, push. Lo shash è nel repository locale. |
+| `git stash pop` | Riporta il contenuto dello stash nella working directory (unstaged) o nella staged area. Il contenuto è contemporaneamente **rimosso dallo stash**. In caso di stash multipli, preleva  l'ultimo stash inserito. |
+| `git stash apply` | Come `pop` ma non rimuove i file dallo stash. Utile quando si desidera **applicare lo stash su più branch**. |
+| `git stash -u` | Inserisce nello stash anche i file *untracked* (non presenti nella stage area) |
+| `git stash -a` | Inserisce nello stash anche i file *untracked* (non presenti nella stage area) e i file *ignored* |
+| `git stash save "message"` | Etichetta lo stash con il messaggio |
+| `git stash list` | Visualizza tutti gli stash effettuati |
+| `git stash pop` | Preleva l'ultimo stash inserito |
+| `git stash pop stash@{2}` | Permette di prelevare uno stash anche se non è l'ultimo | 
+| `git stash show` | Mostra i file modificati presenti nello stash |
+| `git stash show -p` | Mostra i dettagli dei file modificati presenti nello stash |
+| `git stash branch nome_branch nome_stash` | Crea il branch `nome_branch` applicandogli lo stash `nome_stash`. Utile quando il branch corrente è in conflitto con i file nello stash. |
+| `git stash drop nome_stash` | Elimina lo stash `nome_stash` |
+| `git stash clear` | Elimina tutti gli stash |
+
+Se le modifiche ai file del branch confliggono con le modifiche presenti nello stash, è possibile gestirli creando un nuovo branch a cui applicare le modifiche presenti nello stash:
+
+## Cosa sono i git fast forwards
+
+Git esegue un **fast forward** quando un branch rientra nel master (`git merge branch`) senza che quest'ultimo abbia introdotto modifiche rispetto all'istante del distacco del branch. Git riconosce questa particolare situazione e si limita a spostare in avanti il puntatore del master al commit del branch, senza eseguire alcun merge. A questo punto è possibile eliminare il branch.
+
+Dobbiamo eseguire una hotfix sulla versione in produzione (master) e al momento stiamo lavorando sul ramo develop. Ci spostiamo sul master (`git checkout master`) e definiamo un branch di hotfix:
+
+    git checkout -b 'hotfix'
+
+Lavoriamo sul ramo hotfix, eseguiamo i test e infine committiamo le modifiche. Ci spostiamo sul master ed eseguiamo il merge:
+
+    git checkout master
+    git merge hotfix
+
+Git risponde specificando di aver eseguito un *fast forward*. A questo punto è possibile eliminare il branch di hotfix:
+
+    git branch -d hotfix
+
+## Lavorare con il repository remoto: git fetch, push, pull
+
+### push
+
+    git push <remote> <branch>
+
+Git impedisce il push se necessita di un non-fast-forward merge. 
+
+| cmd | descr |
+| --- | --- |
+| `git push` | Porta i commit presenti nel repository locale nel repository remoto (origin). L'operazione è eseguita solo se non necessita di uno fast-forward |
+| `git push --force` | Forza il push nel caso in cui sia presente un non-fast-forward. **NON utilizzare MAI questa opzione**. |
+| `git push --all` | Il push riguarda tutti i branch locali, non solo il branch corrente. |
+| `git push --tags` | Invia al repository remoto tutti i tag locali. |
+
+### pull/fetch
+
+| cmd | descr |
+| --- | --- |
+| `git pull` | Esegue i seguenti comandi in sequenza: `git fetch` + `git merge`. Il merge costruisce un nuovo commit locale che contiene un merge tra le modifiche locali e le modifiche riportate dal remote. |
+| `git pull --rebase` | Esegue i seguenti comandi in sequenza: `git fetch` + `git rebase`. Non crea un nuovo commit, ma copia le modifiche di remote inserendole nella history locale e accodando a queste la posizione attuale. Pone le modifiche locali davanti a quelle del remote. |
+| `git pull --no-commit` | Esegue il fetch ma non inserisce un nuovo commit |
+| `git fetch` | Esegue la sincronizzazione con il remote senza alterare lo stato del repository locale. |
+
+E' possibile configurare `git pull` affinchè esegua sempre `git pull --rebase`:
+
+    git config --global branch.autosetuprebase always
+
+## Integrazione tra branch: rebase
+
+Rebase e merge consentono l'integrazione di un branch con un altro. Rebase consente di mantenere una history lineare, mentre merge fonde i commit creando un nuovo commit. Lo scenario tipico vede un branch feature che diverge dal master. Si vuole riportare gli update del master sul branch mantenendo la history del branch pulita.
+
+## Riscrivere la storia
+
+Git fornisce comandi per riscrivere la storia. Si tratta di comandi che possono avere come effetto collaterale la perdita di informazioni. I comandi principali sono:
+
+- `--amend`
+- `git rebase`
+- `git reflog`
+
+### Amend
+
+    git commit --amend
+
+Consente di riscrivere l'ultimo commit. Git non modifica il commit, ma lo sostituisce con un nuovo oggetto.
+
+    git commit --amend -m "an updated commit message"
+
+Consente di modificare solo il messaggio dell'ultimo commit (se non ci sono file nello stage).
+
+    git commit --amend --no-edit
+
+Consente di aggiungere/modificare/eliminare file dall'ultimo commit senza modificare il messaggio.    
+
+### Rebase
+
+Permette di modificare vecchi commit e di collassare più commit in uno. Consente quindi davvero di riscrivere la storia. Un rebase interattivo:
+
+    git rebase -i
+
+Permette di riordinare i commit.
+
+Un utilizzo tipico consiste nel ripulire la history di un feature branch prima di rientrare in develop. Consente di eliminare commit obsoleti, o collassare insieme commit ininfluenti.
+
+## Cherry pic
+
+`git cerry-pick` è un comando utile, ma non è da considerarsi una *best practice*. E' sempre preferibile un normale merge. In alcune rare situazioni, il comando **cherry-pic** è necessario:
+
+- **Team collaboration**: in alcune situazioni è possibile che vi sia codice replicato in diversi contesti (ad esempio: una stessa struttura dati condivisa tra backend e forntend). E' possibile quindi riportare lo stesso commit in ambiti diversi.
+- **Bug hotfixes**: se si presenta un bug in produzione, si avvia un branch feature per il risolvere il problema. Può capitare di riscontrare un altro bug. Con cherry-pick è possibile riportare immediatamente la modifica sul branch master per evitare che si propaghi da altri clienti |
+- **Undoing changes and restoring lost commits**: un brach feature viene abbandonato e mai mergiato. Git non perde però memoria dei commit effettuati ed è possibile prolevarli in modo selettivo per urilizzarli in un nuovo branch |
+
+| cmd | descr |
+| --- | --- |
+| `git cherry-pick A` | Esegue il cerry pick del commit identificato dal commit hash A |
+| `git cherry-pick A B` | Esegue il cerry pick dei commit identificati dai commit hash A e B |
+| `git cherry-pick A..B` | Esegue il cerry pick di tutti i commit compresi tra i commit A e B (A più vecchio di B) |
+
+## Log
+
+Mostra la history dei commit. Può essere personalizzata in base alle esigenze. 
+
+| cmd | descr |
+| --- | --- |
+| `git log --oneline --format=format:'%C(yellow)%h%C(reset) %C(magenta)%<(20)%an%C(reset) %C(cyan)%ai%C(reset) %C(yellow)%d%C(reset)  %s'` | Commit history. Alias `git mylog` |
+| `git log --follow -p -- [filename]` | **File history**: mostra le righe aggiunte/modificate/cancellate nei diversi commit. |
+| `git shortlog [filename]` | Log conciso dei commit contenenti un file (file opzionale) |
+| `git diff-tree --name-status -r [commit-hash]` | Elenco file inclusi in un commit con indicazione dello stato.<br>Alias = files<br>Esempio: `git files 126ecfb2` |
+
+### Opzioni applicabili
+
+| opzione | descr |
+| --- | --- |
+| `--oneline` | Condensa ogni commit in una riga |
+| `--grep` | Filtro sul messaggio |
+| `--decorate` | Inserisce per ogni commit l'indicazione del branch e dei tag |
+| `--graph` | Visualizza il grafo |
+| `--name-status` | Visualizza per ogni commit i file coinvolti con il loro stato |
+
+## Remote
+
+Lista delle connessioni remote. Il default è `origin`. Le connessioni remote sono gestite nel file `./.git/config`.
+
+| cmd | descr |
+| --- | --- |
+| `git remote` | Elenco connessioni remote |
+| `git remote -v` | Elenco connessioni remote (con visualizzazione dell'URL) |
+
+## Branch
+
+Lista dei branch.
+
+| cmd | descr |
+| --- | --- |
+| `git branch` | Elenco branch locali. In verde e con asterisco il branch corrente |
+| `git branch -r` | Elenco branch remoti. |
+| `git branch -a` | Elenco di tutti i branch, locali e remoti. |
+ 
+Cancellare un branch localmente e sul remote:
+
+    git branch -D branch_name
+    git push origin :branch_name
+
+## GitFlow
+
+### Installazione
+
+| SO | Commando | Note |
+| --- | --- | --- |
+| Linux | `apt-get install git-flow` |  |
+| Windows | `wget -q -O - --no-check-certificate https://raw.github.com/petervanderdoes/gitflow-avh/develop/contrib/gitflow-installer.sh install stable | bash` | Necessari wget e util-linux |
+
+### Inizializzazione
+
+L'inizializzazione va fatta per ogni repo.
+
+    git flow init
+
+Questo comando agisce solo localmente. Crea il branch **develop** e chiede come nominare i branch feature, release ed hotfix (si consiglia di mantenere i default suggeriti).
+
+### Workflow
+
+Significato ed utilizzo dei branch di gitflow:
+
+| Branch | Permanente | Utilizzo |
+| --- | --- | --- |
+| **master** | si | Mantiene la storia ufficiale dei rilasci, che vengono opportunamente taggati. Contiene una *forma abbreviata della storia*. |
+| **develop** | si | Ramo di integrazione delle **feature**. Mantiene *tutta la storia*. |
+| **feature** | no | Rami per lo sviluppo delle **feature**. I branch **feature** sono staccati da develop e rientravo in **develop**. Non interagiscono mai direttamente con **master**. |
+| **release** | no | Quando **develop** contiene tutte le feature necessarie per il rilascio, vieve distaccato dal ramo **develop** un ramo **release**. A questo punto inizia la fase di rilascio. Non possono essere aggiunte nuove feature, solo *bug fix* (risoluzione dei bug emersi in fase di test) e generazione della documentazione. Quando la fase di rilascio è conclusa, il ramo viene mergiato in **master** (taggato). Viene mergiato anche in **develop** per consentire il merge dei bug fix introdotti. Questo ramo consente allo sviluppo di proseguire con le feature per il rilascio futuro contemporaneamente agli aggiustamenti necessari per il rilascio in corso. |
+| **hotfix** | no | Consente di fixare velocemente bug rilevati in produzione. A differenza dei branch release e feature, il branch **hotfix** è distaccato direttamente da **mastel**. Quando il fix è stato completato, il branch viene mergiato sia in **master** che in **develop**. |
+
+Dettaglio dei comandi per lavorare con i branch non permanenti:
+
+| Branch | Comando git-flow | Comandi git | Azioni | Info |
+| --- | --- | --- | --- | --- |
+| **feature** | `git flow feature start my_feature` | - `git checkout develop`<br>- `git checkout -b my_feature` |  | Crea un nuovo branch feature a partire da develop e sposta la working dir su di esso. E' necessario eseguire il comando dal branch **develop** |
+|  | `git flow feature finish my_feature` | - `git checkout develop`<br>- `git merge my_feature` | - Merge di feature_branch in develop<br>- Rimuove il feature_branch<br>- Sposta la working dir su develop | Chiusura del feature branch. |
+|  | `git flow feature publish my_feature` |  |  | Pubblica la feature sul remote (se necessario lavorare in collaborazione). |
+|  | `git flow feature pull origin my_feature` |  |  | Scaricare sul repository locale una feature. |
+| **release** | `git flow release start 2.5.0` | - `git checkout develop`<br>- `git checkout -b release/2.5.0` |  | Nuovo branch di release |
+|  | `git flow release publish '2.5.0'` |  |  | Pubblica la release per permettere a tutti di collaborare. |
+|  | `git flow release finish '2.5.0'` | - `git checkout master`<br>- `git merge release/2.5.0` | - Merge del branch release in master<br>- Tag del rilascio utilizzando il nome del branch release<br>- Merge del branch release in master develop<br>- Rimuove il branch release | Necessario anche eseguire il push dei tag: `git push origin --tags` |
+| **hotfix** | `git flow hotfix start 2.5.0.1` |  - `git checkout master`<br>- `git checkout -b hotfix/2.5.0.1` |  | Nuovo branch di hotfix |
+|  | `git flow hotfix finish 2.5.0.1` | - `git checkout master`<br>- `git merge hotfix_branch hotfix/2.5.0.1`<br>- `git checkout develop`<br>- `git merge hotfix_branch hotfix/2.5.0.1`<br>- `git branch -Dhotfix/2.5.0.1`  |  | Chi8usura del branch di hotfix con merge in master e develo. |
+
+### Riferimenti
+
+(A successful Git branching model)[https://nvie.com/posts/a-successful-git-branching-model/] (Qui c'è lo schema descrittivo definitivo)
+(Quick guide)[https://danielkummer.github.io/git-flow-cheatsheet/]
+(Tutorial)[https://it.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow] 
