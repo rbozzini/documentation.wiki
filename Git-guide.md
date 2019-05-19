@@ -202,7 +202,7 @@ Permette di riordinare i commit.
 
 Un utilizzo tipico consiste nel ripulire la history di un feature branch prima di rientrare in develop. Consente di eliminare commit obsoleti, o collassare insieme commit ininfluenti.
 
-## Cherry pic
+## Cherry pick
 
 `git cerry-pick` è un comando utile, ma non è da considerarsi una *best practice*. E' sempre preferibile un normale merge. In alcune rare situazioni, il comando **cherry-pic** è necessario:
 
