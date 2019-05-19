@@ -15,7 +15,7 @@
   * [Riscrivere la storia](#riscrivere-la-storia)
     + [Amend](#amend)
     + [Rebase](#rebase)
-  * [Cherry pic](#cherry-pic)
+  * [Cherry pick](#cherry-pick)
   * [Log](#log)
     + [Opzioni applicabili](#opzioni-applicabili)
   * [Remote](#remote)
