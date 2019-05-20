@@ -265,6 +265,8 @@ Cancellare un branch localmente e sul remote:
 
 ## GitFlow
 
+![gitflow](https://github.com/rbozzini/documentation/blob/master/img/git_guide/git-model%402x.png)
+
 ### Installazione
 
 | SO | Commando | Note |
@@ -307,7 +309,6 @@ Dettaglio dei comandi per lavorare con i branch non permanenti:
 |  | `git flow hotfix finish 2.5.0.1` | - `git checkout master`<br>- `git merge hotfix_branch hotfix/2.5.0.1`<br>- `git checkout develop`<br>- `git merge hotfix_branch hotfix/2.5.0.1`<br>- `git branch -Dhotfix/2.5.0.1`  |  | Chi8usura del branch di hotfix con merge in master e develo. |
 
 ### Riferimenti
-
 
 - [A successful Git branching model](https://nvie.com/posts/a-successful-git-branching-model/). 
 - [Quick guide](https://danielkummer.github.io/git-flow-cheatsheet/). 
