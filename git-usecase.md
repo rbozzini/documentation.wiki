@@ -62,3 +62,67 @@ Il commit remoto `636bc3e` è stato posto dietro il commit locale `c5da29a` (Mod
 8b7b27c  rbozzini  2019-05-26 08:53:59 +0200  Modifica locale 2
 636bc3e  Rossella Bozzini  2019-05-26 08:56:17 +0200  Modifica remota 2
 ```
+
+## Rebase interattivo
+
+Situazione locale con molti commit:
+
+````
+45931da commit D
+541a184 commit C
+2a7dd70 commit B
+873adf2 commit A
+````
+
+voglio riorganizzare i commit locali:
+
+    git rebase -i
+
+    pick 873adf2 commit A
+    s 2a7dd70 commit B
+    pick 541a184 commit C
+    f 45931da commit D
+
+Viene aperto un edito per gestire i messaggi `commit A` e `commit B`:
+
+    # This is a combination of 2 commits.
+    # This is the 1st commit message:
+
+    commit A
+
+    # This is the commit message #2:
+
+    commit B
+
+Commento `commit B`:
+
+    # This is a combination of 2 commits.
+    # This is the 1st commit message:
+
+    commit A
+
+    # This is the commit message #2:
+
+    # commit B
+
+ed esco salvando.
+
+    [detached HEAD 224a535] commit A
+    Date: Sun May 26 16:57:20 2019 +0200
+    1 file changed, 3 insertions(+)
+    Successfully rebased and updated refs/heads/develop.
+
+Risultato:
+
+    d39ac46 (HEAD -> develop) commit C
+    224a535 commit A
+
+## Feature rientro con squash
+
+Commit su feature prima di chiudere il branch:
+
+    ef7a471 (HEAD -> feature/test-feature-squash) commit 3
+    422d5de commit 2
+    f6fc8fa commit 1
+    d39ac46 (origin/develop, origin/HEAD, master, develop) commit C
+
