@@ -35,12 +35,12 @@ GIT ha 4 diversi livelli di configurazione:
 
 | Livello | Nome | Path | Descr |
 | --- | --- | --- | --- |
-| 1 | System | `.gitconfig` | Configurazione di sistema (applicate a tutti gli utenti e tutti i repository) |
+| 1 | System | `.gitconfig` | Configurazione di sistema (applicata a tutti gli utenti e tutti i repository) |
 | 2 | **User global** | `~/.gitconfig` | A livbello utente su tutti i repository |
 | 3 | User global 2 |  |  |
 | 4 | **Repository** | `[repo-path].git/config` | Locali al repository |
 
-Le configurazioni sono valutate in questo ordine, ed è valida l'ultima letta. Quindi se ad esempio abbiamo la seguente situazione per la configurazione user.name:
+Le configurazioni sono valutate in questo ordine ed è valida l'ultima letta. Quindi se ad esempio abbiamo la seguente situazione per la configurazione `user.name`:
 
 | Config | Value |
 | --- | --- |
