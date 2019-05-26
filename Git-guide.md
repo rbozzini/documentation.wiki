@@ -29,6 +29,42 @@
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
+## GIT config
+
+GIT ha 4 diversi livelli di configurazione:
+
+| Livello | Nome | Path | Descr |
+| --- | --- | --- | --- |
+| 1 | System | `.gitconfig` | Configurazione di sistema (applicate a tutti gli utenti e tutti i repository) |
+| 2 | **User global** | `~/.gitconfig` | A livbello utente su tutti i repository |
+| 3 | User global 2 |  |  |
+| 4 | **Repository** | `[repo-path].git/config` | Locali al repository |
+
+Le configurazioni sono valutate in questo ordine, ed è valida l'ultima letta. Quindi se ad esempio abbiamo la seguente situazione per la configurazione user.name:
+
+| Config | Value |
+| --- | --- |
+| global | userA |
+| repo1 | userB |
+| repo2 | [no config] |
+
+I commit di repo1 riporteranno userB, quelli di repo2 userA.
+
+Il comando `git config` permette di accedere alla configurazione git:
+
+- `git config`: configurazione repository
+- `git config --global`: configurazione utente globale
+
+| cmd | descr |
+| --- | --- |
+| `git config --list --show-origin` | Mostra la configurazione globale e la configurazione del progetto da cui è stato lanciato il comando. |
+| `git config list` | Mostra la configurazione di progetto. |
+| `git config --global list` | Mostra la configurazione globale. |
+| `git config user.name "Rossella Bozzini"` | Modifica lo username a livello di progetto (se si desidera utilizzare diversi username per i diversi progetti). |
+| `git config --global user.name "Rossella Bozzini"` | Modifica lo username a livello globale. |
+| `git config user.email "my-email@me.eu"` | Modifica l'email a livello di progetto (se si desidera utilizzare diverse email per i diversi progetti). |
+| `git config --global user.email "my-email@me.eu"` | Modifica l'email a livello globale. |
+
 ## Personalizzare i comandi
 
 E' possibile definire un **alias** per un comando complesso con un nome per semplificarne l'utilizzo:
