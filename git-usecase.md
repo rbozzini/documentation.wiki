@@ -1,12 +1,12 @@
 ## Conflitto
 
-file modificato in locale (con add e commit) e in remoto:
+Il conflitto si presenta quando vengono apportate modifiche ad un file sia in locale che in remoto. Il file in locale viene aggiunto allo stage (add e commi) e lo vediamo, con il suo Hash, nel blog:
 
 ```
 c5da29a  rbozzini  2019-05-26 08:53:59 +0200  Modifica locale 2
 ```
 
-Eseguo `git fetch`:
+Eseguo `git fetch` (che scarica le modifiche remote senza inserirle nel grafo locale:
 
 ```
 git fetch
