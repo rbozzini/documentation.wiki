@@ -1,31 +1,31 @@
 # Piccola guida ai comandi Git
 
-- [Piccola guida ai comandi Git](#piccola-guida-ai-comandi-git)
+- [GIT config](#git-config)
   * [Personalizzare i comandi](#personalizzare-i-comandi)
   * [Alias utili](#alias-utili)
-  * [Lavorare con il repository locale: add, commit, stash](#lavorare-con-il-repository-locale--add--commit--stash)
-    + [Add](#add)
-    + [Commit](#commit)
-    + [Stash](#stash)
-  * [Cosa sono i git fast forwards](#cosa-sono-i-git-fast-forwards)
-  * [Lavorare con il repository remoto: git fetch, push, pull](#lavorare-con-il-repository-remoto--git-fetch--push--pull)
-    + [push](#push)
-    + [pull/fetch](#pull-fetch)
-  * [Integrazione tra branch: rebase](#integrazione-tra-branch--rebase)
-  * [Riscrivere la storia](#riscrivere-la-storia)
-    + [Amend](#amend)
-    + [Rebase](#rebase)
-    + [Git relog](#git-relog)
-  * [Cherry pick](#cherry-pick)
-  * [Log](#log)
-    + [Opzioni applicabili](#opzioni-applicabili)
-  * [Remote](#remote)
-  * [Branch](#branch)
-  * [GitFlow](#gitflow)
-    + [Installazione](#installazione)
-    + [Inizializzazione](#inizializzazione)
-    + [Workflow](#workflow)
-    + [Riferimenti](#riferimenti)
+- [Lavorare con il repository locale: add, commit, stash](#lavorare-con-il-repository-locale--add--commit--stash)
+  * [Add](#add)
+  * [Commit](#commit)
+  * [Stash](#stash)
+- [Cosa sono i git fast forwards](#cosa-sono-i-git-fast-forwards)
+- [Lavorare con il repository remoto: git fetch, push, pull](#lavorare-con-il-repository-remoto--git-fetch--push--pull)
+  * [push](#push)
+  * [pull/fetch](#pull-fetch)
+- [Integrazione tra branch: rebase](#integrazione-tra-branch--rebase)
+- [Riscrivere la storia](#riscrivere-la-storia)
+  * [Amend](#amend)
+  * [Rebase](#rebase)
+  * [Git relog](#git-relog)
+- [Cherry pick](#cherry-pick)
+- [Log](#log)
+  * [Opzioni applicabili](#opzioni-applicabili)
+- [Remote](#remote)
+- [Branch](#branch)
+- [GitFlow](#gitflow)
+  * [Installazione](#installazione)
+  * [Inizializzazione](#inizializzazione)
+  * [Workflow](#workflow)
+  * [Riferimenti](#riferimenti)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
@@ -65,7 +65,7 @@ Il comando `git config` permette di accedere alla configurazione git:
 | `git config user.email "my-email@me.eu"` | Modifica l'email a livello di progetto (se si desidera utilizzare diverse email per i diversi progetti). |
 | `git config --global user.email "my-email@me.eu"` | Modifica l'email a livello globale. |
 
-## Personalizzare i comandi
+### Personalizzare i comandi
 
 E' possibile definire un **alias** per un comando complesso con un nome per semplificarne l'utilizzo:
 
@@ -88,7 +88,7 @@ Oppure si può aggiungere direttamente l'alias nel file `/home/[user]/.gitconfig
     [alias]
         staged = ls-files --abbrev --stage
 
-## Alias utili
+### Alias utili
 
 | alias | comando | descrizione |
 | --- | --- | --- |
