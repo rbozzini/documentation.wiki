@@ -344,6 +344,12 @@ Dettaglio dei comandi per lavorare con i branch non permanenti:
 | **hotfix** | `git flow hotfix start 2.5.0.1` |  - `git checkout master`<br>- `git checkout -b hotfix/2.5.0.1` |  | Nuovo branch di hotfix |
 |  | `git flow hotfix finish 2.5.0.1` | - `git checkout master`<br>- `git merge hotfix_branch hotfix/2.5.0.1`<br>- `git checkout develop`<br>- `git merge hotfix_branch hotfix/2.5.0.1`<br>- `git branch -Dhotfix/2.5.0.1`  |  | Chi8usura del branch di hotfix con merge in master e develo. |
 
+Azioni scatenate da un comando `git flow feature finish my_feature`:
+
+- The feature branch 'feature/my_feature' was merged into 'develop'
+- Feature branch 'feature/my_feature' has been locally deleted; it has been remotely deleted from 'origin'
+- You are now on branch 'develop'
+
 ### Riferimenti
 
 - [A successful Git branching model](https://nvie.com/posts/a-successful-git-branching-model/). 
