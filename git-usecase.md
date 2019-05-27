@@ -117,7 +117,7 @@ Risultato:
     d39ac46 (HEAD -> develop) commit C
     224a535 commit A
 
-## Feature rientro con squash
+## Feature rientro con squash (senza conflitto)
 
 Ho creato una feature e l'ho pubblicata su origin. Commit su feature prima di chiudere il branch:
 
