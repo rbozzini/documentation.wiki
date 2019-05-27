@@ -119,10 +119,46 @@ Risultato:
 
 ## Feature rientro con squash
 
-Commit su feature prima di chiudere il branch:
+Ho creato una feature e l'ho pubblicata su origin. Commit su feature prima di chiudere il branch:
 
-    ef7a471 (HEAD -> feature/test-feature-squash) commit 3
-    422d5de commit 2
-    f6fc8fa commit 1
-    d39ac46 (origin/develop, origin/HEAD, master, develop) commit C
+    8c4c422 (HEAD -> feature/ross, origin/feature/ross)  commit 3
+    1fe7768 commit 2
+    6003f91 commit 1
+
+E' stato effettuato il push dei commit.
+
+Decido di chiudere la feature e di mergiarla in develop con un unico commit. Utilizzo l'opzione `-S`:
+
+    git flow feature finish -S ross
+
+GIT apre un vi in cui propone un messaggio di commit (con description) che può essere modificato:
+
+```
+Squashed commit of the following:
+
+commit 8c4c422d1ebe97bf9b0d09f480000d33eb6b448a
+Author: Rossella Bozzini <rossella.bozzini@tasgroup.it>
+Date:   Mon May 27 16:52:38 2019 +0200
+
+    commit 3
+
+commit 1fe776834202846e4e094a7c8fc0e68be7b9f99b
+Author: Rossella Bozzini <rossella.bozzini@tasgroup.it>
+Date:   Mon May 27 16:51:41 2019 +0200
+
+    commit 2
+
+commit 6003f9153ebbaeb4fb878464ced733e830acb84f
+Author: Rossella Bozzini <rossella.bozzini@tasgroup.it>
+Date:   Mon May 27 16:51:03 2019 +0200
+
+    commit 1
+```
+
+
+Lascio il messaggio di default, salvo e chiudo. Il workspace si sposta su develo e mostra un solo nuovo commit che corrisponde ai 3 commit sul branch:
+
+    1d8e6e5 (HEAD -> develop)  Squashed commit of the following:
+
+
 
