@@ -8,7 +8,7 @@
 
 ## Conflitto
 
-Il conflitto si presenta quando vengono apportate modifiche ad un file sia in locale che in remoto. Il file in locale viene aggiunto allo stage (add e commi) e lo vediamo, con il suo Hash, nel blog:
+Il conflitto si presenta quando vengono apportate modifiche ad un file sia in locale che in remoto. Il file in locale viene aggiunto allo stage (add e commi) e lo vediamo, con il suo Hash, nel log:
 
 ```
 c5da29a  rbozzini  2019-05-26 08:53:59 +0200  Modifica locale 2
