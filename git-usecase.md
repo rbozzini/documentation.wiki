@@ -170,7 +170,7 @@ Lascio il messaggio di default, salvo e chiudo. Il workspace si sposta su develo
 
 ## Release rientro con squash
 
-Ho aperto il release branch `release/0.1.2`. Quando ho terminato:
+Ho aperto il release branch `release/0.1.2` ed effettuato tre distinti commit (di cui ho anche fatto il push). Quando ho terminato:
 
     git flow release finish -S 0.1.2
 
