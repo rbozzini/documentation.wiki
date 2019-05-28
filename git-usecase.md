@@ -1,3 +1,11 @@
+- [Conflitto](#conflitto)
+- [Rebase interattivo](#rebase-interattivo)
+- [Feature rientro con squash (senza conflitto)](#feature-rientro-con-squash--senza-conflitto-)
+- [Release rientro con squash](#release-rientro-con-squash)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+
 ## Conflitto
 
 Il conflitto si presenta quando vengono apportate modifiche ad un file sia in locale che in remoto. Il file in locale viene aggiunto allo stage (add e commi) e lo vediamo, con il suo Hash, nel blog:
