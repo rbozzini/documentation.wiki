@@ -202,4 +202,9 @@ A questo punto su develop ho due commit: uno relativo lo squash e uno relativo i
 * d99ba19 (origin/master, origin/HEAD)  Nuovissimo commit
 ```
 
+Il commit squash della release è presente anche sul branch master:
 
+```
+* 5d9c24b (HEAD -> master, tag: 0.1.2)  Squashed commit from release 0.1.2
+* d99ba19 (origin/master, origin/HEAD)  Nuovissimo commit
+```
