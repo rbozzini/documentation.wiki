@@ -160,5 +160,46 @@ Lascio il messaggio di default, salvo e chiudo. Il workspace si sposta su develo
 
     1d8e6e5 (HEAD -> develop)  Squashed commit of the following:
 
+## Release rientro con squash
+
+Ho aperto il release branch `release/0.1.2`. Quando ho terminato:
+
+    git flow release finish -S 0.1.2
+
+Come nel caso della feature chiede le'edit del messaggio di commit.
+
+Chiede quindi il nome del tag, proponendo come default il nome del release branch `0.1.2`:
+
+```
+0.1.2
+#
+# Write a message for tag:
+#   0.1.2
+# Lines starting with '#' will be ignored.
+```
+
+Se rileva conflitti, mostra il seguente messaggio e segnala che si è in una fase di merging:
+
+```
+Auto-merging text1.txt
+CONFLICT (add/add): Merge conflict in text1.txt
+Automatic merge failed; fix conflicts and then commit the result.
+Fatal: There were merge conflicts.
+
+bozzinir@nbk04020 MINGW64 /d/git/corso-git/corso-git-2019-rossella (develop|MERGING)
+```
+
+Dopo aver risolto il conflitto, è necessario applicare add e commit (siamo sul ramo develop).
+
+A questo punto su develop ho due commit: uno relativo lo squash e uno relativo il merge:
+
+```
+*   a44a525 (HEAD -> develop)  Merge da feature a develop
+|\
+| * 5d9c24b (tag: 0.1.2, master)  Squashed commit from release 0.1.2
+* | 1d8e6e5 (origin/develop)  Squashed commit of the following:
+|/
+* d99ba19 (origin/master, origin/HEAD)  Nuovissimo commit
+```
 
 
