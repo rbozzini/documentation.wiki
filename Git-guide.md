@@ -299,16 +299,17 @@ Cancellare un branch localmente e sul remote:
     git branch -D branch_name
     git push origin :branch_name
 
+## Diff
+
+| cmd | descr |
+| --- | --- |
+| `git fetch && git --oneline log ..@{u}` | Elenco dei commit in ingresso. |
+| `git show be3e995 --name-only` | Elenco file in un commit. Per vedere le modifiche, non inserire l'opzione. |
+
+
 ## GitFlow
 
 ![gitflow](https://github.com/rbozzini/documentation/blob/master/img/git_guide/git-model%402x.png)
-
-### Installazione
-
-| SO | Commando | Note |
-| --- | --- | --- |
-| Linux | `apt-get install git-flow` |  |
-| Windows | `wget -q -O - --no-check-certificate https://raw.github.com/petervanderdoes/gitflow-avh/develop/contrib/gitflow-installer.sh install stable bash` | Necessari wget e util-linux |
 
 ### Inizializzazione
 
@@ -355,3 +356,6 @@ Azioni scatenate da un comando `git flow feature finish my_feature`:
 - [A successful Git branching model](https://nvie.com/posts/a-successful-git-branching-model/). 
 - [Quick guide](https://danielkummer.github.io/git-flow-cheatsheet/). 
 - [Tutorial](https://it.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow). 
+
+## Link utili
+- [The most useful git commands](https://orga.cat/posts/most-useful-git-commands)
