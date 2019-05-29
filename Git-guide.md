@@ -303,7 +303,7 @@ Cancellare un branch localmente e sul remote:
 
 | cmd | descr |
 | --- | --- |
-| `git fetch && git --oneline log ..@{u}` | Elenco dei commit in ingresso. |
+| `git fetch && git log --oneline ..@{u}` | Elenco dei commit in ingresso. |
 | `git show be3e995 --name-only` | Elenco file in un commit. Per vedere le modifiche, non inserire l'opzione. |
 
 
