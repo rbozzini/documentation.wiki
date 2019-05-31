@@ -329,7 +329,7 @@ Significato ed utilizzo dei branch di gitflow:
 | --- | --- | --- |
 | **master** | si | Mantiene la storia ufficiale dei rilasci, che vengono opportunamente taggati. Contiene una *forma abbreviata della storia*. |
 | **develop** | si | Ramo di integrazione delle **feature**. Mantiene *tutta la storia*. |
-| **feature** | no | Rami per lo sviluppo delle **feature**. I branch **feature** sono staccati da develop e rientravo in **develop**. Non interagiscono mai direttamente con **master**. |
+| **feature** | no | Rami per lo sviluppo delle **feature**. I branch **feature** sono staccati da **develop**. Non interagiscono mai direttamente con **master**. |
 | **release** | no | Quando **develop** contiene tutte le feature necessarie per il rilascio, vieve distaccato dal ramo **develop** un ramo **release**. A questo punto inizia la fase di rilascio. Non possono essere aggiunte nuove feature, solo *bug fix* (risoluzione dei bug emersi in fase di test) e generazione della documentazione. Quando la fase di rilascio è conclusa, il ramo viene mergiato in **master** (taggato). Viene mergiato anche in **develop** per consentire il merge dei bug fix introdotti. Questo ramo consente allo sviluppo di proseguire con le feature per il rilascio futuro contemporaneamente agli aggiustamenti necessari per il rilascio in corso. |
 | **hotfix** | no | Consente di fixare velocemente bug rilevati in produzione. A differenza dei branch release e feature, il branch **hotfix** è distaccato direttamente da **mastel**. Quando il fix è stato completato, il branch viene mergiato sia in **master** che in **develop**. |
 
