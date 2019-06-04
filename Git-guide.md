@@ -314,7 +314,7 @@ Lista dei branch.
 Cancellare un branch localmente e sul remote:
 
     git branch -D branch_name
-    git push origin :branch_name
+    git push --delete origin branch_name
 
 ## Diff
 
