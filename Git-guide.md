@@ -11,6 +11,7 @@
 - [Lavorare con il repository remoto: git fetch, push, pull](#lavorare-con-il-repository-remoto--git-fetch--push--pull)
   * [push](#push)
   * [pull/fetch](#pull-fetch)
+  * [Tag](#tag)
 - [Integrazione tra branch: rebase](#integrazione-tra-branch--rebase)
 - [Riscrivere la storia](#riscrivere-la-storia)
   * [Amend](#amend)
@@ -21,13 +22,15 @@
   * [Opzioni applicabili](#opzioni-applicabili)
 - [Remote](#remote)
 - [Branch](#branch)
+- [Diff](#diff)
 - [GitFlow](#gitflow)
-  * [Installazione](#installazione)
   * [Inizializzazione](#inizializzazione)
   * [Workflow](#workflow)
   * [Riferimenti](#riferimenti)
+- [Link utili](#link-utili)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
 
 ## GIT config
 
@@ -211,7 +214,7 @@ E' possibile configurare `git pull` affinchè esegua sempre `git pull --rebase`:
 | `git push origin 4_3_3` | Pubblicazione di un tag |
 | `git checkout 4_3_3` | Checkout di una specifica versione. |
 
-> Attenzione - Il checkout di una singola versione produce un *detached HEAD* state: _In “detached HEAD” state, if you make changes and then create a commit, the tag will stay the same, but your new commit won’t belong to any branch and will be unreachable, except for by the exact commit hash._
+> Attenzione - Il checkout di una singola versione produce un *detached HEAD* state: _In **detached HEAD** state, if you make changes and then create a commit, the tag will stay the same, but your new commit won’t belong to any branch and will be unreachable, except for by the exact commit hash._
 
 ## Integrazione tra branch: rebase
 
