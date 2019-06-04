@@ -202,6 +202,17 @@ E' possibile configurare `git pull` affinchè esegua sempre `git pull --rebase`:
 
     git config --global branch.autosetuprebase always
 
+### Tag
+
+| cmd | descr |
+| --- | --- |
+| `git tag`<br>`git tag -l "4_3_3_*"` | Visualizza la lista di tag definiti |
+| `git tag -a 4_3_3 -m "Release 4_3_3"` | Aggiunta di un tag |
+| `git push origin 4_3_3` | Pubblicazione di un tag |
+| `git checkout 4_3_3` | Checkout di una specifica versione. |
+
+> Attenzione - Il checkout di una singola versione produce un *detached HEAD* state: _In “detached HEAD” state, if you make changes and then create a commit, the tag will stay the same, but your new commit won’t belong to any branch and will be unreachable, except for by the exact commit hash._
+
 ## Integrazione tra branch: rebase
 
 Rebase e merge consentono l'integrazione di un branch con un altro. Rebase consente di mantenere una history lineare, mentre merge fonde i commit creando un nuovo commit. Lo scenario tipico vede un branch feature che diverge dal master. Si vuole riportare gli update del master sul branch mantenendo la history del branch pulita.
