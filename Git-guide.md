@@ -214,6 +214,7 @@ E' possibile configurare `git pull` affinchè esegua sempre `git pull --rebase`:
 | `git push origin 4_3_3` | Pubblicazione di uno specifico tag |
 | `git push --tags` | Pubblicazione di tutti i tag definiti. |
 | `git checkout 4_3_3` | Checkout di un tag (ovvero di uno specifico commit). |
+| `git checkout -b branch_name tag` | Creare un nuovo branch a partire da un tag (Es: `git checkout -b branch_4_3_3 4_3_3` |
 
 > Attenzione - Il checkout di una singola versione produce un *detached HEAD* state: _In **detached HEAD** state, if you make changes and then create a commit, the tag will stay the same, but your new commit won’t belong to any branch and will be unreachable, except for by the exact commit hash._
 
@@ -323,7 +324,7 @@ Lista dei branch.
 | `git diff filename` | Modifiche di un file nella working dir rispetto all'indice |
 | `git diff oldercommit targetcommit` [-- filename] | Modifiche nei file del targetcommit rispetto a oldercommit (è sinonimo di `git diff oldercommit..targetcommit`). Se si specifica un filename (con `-- filename`) vengono mostrate solo le diff relative quel file |
 | `git diff --cached oldercommit -- filename` | Modifiche apportate a filename nel commit in stage rispetto a targetcommit |
-| `git fetch origin develop`<br>`git diff origin/develop -- [local-path]` | Modifiche apportate a filename nel commit in stage rispetto a targetcommit |
+| `git fetch origin develop`<br><br>`git diff origin/develop -- [local-path]` | Modifiche in filename tra local repo e remote repo |
 
 E' possibile configurare un tool di diff esterno (nell'esempio ho configurato Visual Studio Code):
 
