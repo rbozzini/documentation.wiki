@@ -320,10 +320,30 @@ Lista dei branch.
 | --- | --- |
 | `git fetch && git log --oneline ..@{u}` | Elenco dei commit in ingresso. |
 | `git show be3e995 --name-only` | Elenco file in un commit. Per vedere le modifiche, non inserire l'opzione. |
-| `git difftool filename` | Modifiche di un file nella working dir rispetto all'indice |
-| `git difftool oldercommit..targetcommit` | Modifiche nei file del targetcommit rispetto a oldercommit |
-| `git difftool oldercommit..targetcommit -- filename` | Modifiche apportate a filename nel targetcommit rispetto a oldercommit |
+| `git diff filename` | Modifiche di un file nella working dir rispetto all'indice |
+| `git diff oldercommit targetcommit` [-- filename] | Modifiche nei file del targetcommit rispetto a oldercommit (è sinonimo di `git diff oldercommit..targetcommit`). Se si specifica un filename (con `-- filename`) vengono mostrate solo le diff relative quel file |
+| `git diff --cached oldercommit -- filename` | Modifiche apportate a filename nel commit in stage rispetto a targetcommit |
+| `git fetch origin develop`<br>`git diff origin/develop -- [local-path]` | Modifiche apportate a filename nel commit in stage rispetto a targetcommit |
 
+E' possibile configurare un tool di diff esterno (nell'esempio ho configurato Visual Studio Code):
+
+```
+[diff]
+    tool = vscode
+[difftool "vscode"]
+    cmd = code --wait --diff $LOCAL $REMOTE
+```
+
+Sostituendo nei comandi sopra `diff` con `difftool` è possibile visualizzare le modifiche nel tool esterno scelto.
+
+La stessa configurazione può essere fatta per il merge:
+
+```
+[merge]
+    tool = vscode
+[mergetool "vscode"]
+    cmd = code --wait $MERGED
+```
 
 ## GitFlow
 
