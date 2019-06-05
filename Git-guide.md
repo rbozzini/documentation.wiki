@@ -96,7 +96,7 @@ Oppure si può aggiungere direttamente l'alias nel file `/home/[user]/.gitconfig
 | alias | comando | descrizione |
 | --- | --- | --- |
 | `git staged` | `git ls-files --abbrev --stage` | Elenco file nello stage |
-| `git mylog` | `git log --oneline --format=format:'%C(yellow)%h%C(reset) %C(magenta)%<(20)%an%C(reset) %C(cyan)%ai%C(reset) %C(yellow)%d%C(reset)  %s'` | History. Opzioni:<br>`git mylog -10`  Mostra i 10 commit più recenti.<br>`git mylog --graph`  Mostra il grafo.<br>`git mylog --name-status`  Visualizza per ogni commit i file coinvolti con il loro stato. |
+| `git l` | `git log --oneline --format=format:'%C(yellow)%h%C(reset) %C(magenta)%<(20)%an%C(reset) %C(cyan)%ai%C(reset) %C(yellow)%d%C(reset)  %s'` | History. Opzioni:<br>`git mylog -10`  Mostra i 10 commit più recenti.<br>`git mylog --graph`  Mostra il grafo.<br>`git mylog --name-status`  Visualizza per ogni commit i file coinvolti con il loro stato. |
 | `git in` | git fetch && git log --oneline --format=format:'%C(yellow)%h%C(reset) %C(magenta)%<(20)%an%C(reset) %C(cyan)%ai%C(reset) %C(yellow)%d%C(reset) %s' ..@{u} | Commit presenti su remote e non in locale. Esegue un fetch |
 | `git out` | git log --oneline --format=format:'%C(yellow)%h%C(reset) %C(magenta)%<(20)%an%C(reset) %C(cyan)%ai%C(reset) %C(yellow)%d%C(reset) %s' @{u}.. | Commit in uscita |
 | `git files [hash]` | `git diff-tree --oneline --name-status -r` | Elenco file inclusi in un commit con indicazione dello stato. Es: `git files 126ecfb2` |
