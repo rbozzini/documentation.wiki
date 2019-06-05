@@ -310,18 +310,19 @@ Lista dei branch.
 | `git branch` | Elenco branch locali. In verde e con asterisco il branch corrente |
 | `git branch -r` | Elenco branch remoti. |
 | `git branch -a` | Elenco di tutti i branch, locali e remoti. |
+| `git checkout -b newbranch tag` | Creare un nuovo branch a partire da un tag |
+| `git branch -D branch_name` | Eliminare un branch localmente |
+| `git push --delete origin branch_name` | Eliminare un branch sul remote |
  
-Cancellare un branch localmente e sul remote:
-
-    git branch -D branch_name
-    git push --delete origin branch_name
-
 ## Diff
 
 | cmd | descr |
 | --- | --- |
 | `git fetch && git log --oneline ..@{u}` | Elenco dei commit in ingresso. |
 | `git show be3e995 --name-only` | Elenco file in un commit. Per vedere le modifiche, non inserire l'opzione. |
+| `git difftool filename` | Modifiche di un file nella working dir rispetto all'indice |
+| `git difftool oldercommit..targetcommit` | Modifiche nei file del targetcommit rispetto a oldercommit |
+| `git difftool oldercommit..targetcommit -- filename` | Modifiche apportate a filename nel targetcommit rispetto a oldercommit |
 
 
 ## GitFlow
