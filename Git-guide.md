@@ -215,6 +215,7 @@ E' possibile configurare `git pull` affinchè esegua sempre `git pull --rebase`:
 | `git push --tags` | Pubblicazione di tutti i tag definiti. |
 | `git checkout 4_3_3` | Checkout di un tag (ovvero di uno specifico commit). |
 | `git checkout -b branch_name tag` | Creare un nuovo branch a partire da un tag (Es: `git checkout -b branch_4_3_3 4_3_3` |
+| `git tag -d 4_3_3`<br><br>`git push origin :refs/tags/4_3_3` | Eliminare un tag in locale e in remoto |
 
 > Attenzione - Il checkout di una singola versione produce un *detached HEAD* state: _In **detached HEAD** state, if you make changes and then create a commit, the tag will stay the same, but your new commit won’t belong to any branch and will be unreachable, except for by the exact commit hash._
 
