@@ -2,12 +2,18 @@
 
 ## Comandi
 
+Build del progetto:
+
     mvn compile
 
-Build del progetto
+Creazione jar:
 
     mvn package
 
-Crea la cartella `<my-project>/target` contenente il Jar che ha prodotto. Per lanciare l'applicazione
+Crea la cartella `<my-project>/target` contenente il Jar che ha prodotto. Per lanciare l'applicazione:
 
     java -cp <nome-jar>.jar <main-class>
+
+Per eliminare la cartella `target`:
+
+    min clean
