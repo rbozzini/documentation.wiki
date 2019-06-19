@@ -21,3 +21,7 @@ Per eliminare la cartella `target`:
 Per creare una nuova build forzando l'aggiornamento, concatenare i due comandi:
 
     min clean package
+
+## Plugin
+
+[Documentazione plugin](https://maven.apache.org/plugins/index.html)
