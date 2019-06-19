@@ -16,4 +16,8 @@ Crea la cartella `<my-project>/target` contenente il Jar che ha prodotto. Per la
 
 Per eliminare la cartella `target`:
 
-    min clean
+    mvn clean
+
+Per creare una nuova build forzando l'aggiornamento, concatenare i due comandi:
+
+    min clean package
