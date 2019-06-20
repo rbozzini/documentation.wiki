@@ -102,6 +102,22 @@ Oppure si può aggiungere direttamente l'alias nel file `/home/[user]/.gitconfig
 | `git files [hash]` | `git diff-tree --oneline --name-status -r` | Elenco file inclusi in un commit con indicazione dello stato. Es: `git files 126ecfb2` |
 | `git puff` | `git pull --ff-only` | Esegue il pull solo se non presenta conflitti. |
 
+Alias da aggiungere a `<home>/.gitconfig`
+
+```
+[alias]
+	l = log -20 --oneline --no-merges --format=format:'%C(yellow)%h%C(reset) %C(magenta)%<(20)%an%C(reset) %C(cyan)%ai%C(reset) %C(yellow)%d%C(reset)  %s'
+	lt = log --oneline --no-merges --format=format:'%C(yellow)%h%C(reset) %C(magenta)%<(20)%an%C(reset) %C(cyan)%ai%C(reset) %C(yellow)%d%C(reset)  %s'
+	lg = log --oneline --graph --format=format:'%C(yellow)%h%C(reset) %C(magenta)%<(20)%an%C(reset) %C(cyan)%ai%C(reset) %C(yellow)%d%C(reset)  %s'
+	lm = log --oneline --format=format:'%C(yellow)%h%C(reset) %C(magenta)%<(20)%an%C(reset) %C(cyan)%ai%C(reset) %C(yellow)%d%C(reset)  %s'
+	in = !git fetch && git log --oneline --format=format:'%C(yellow)%h%C(reset) %C(magenta)%<(20)%an%C(reset) %C(cyan)%ai%C(reset) %C(yellow)%d%C(reset) %s' ..@{u}
+	out = log --oneline --format=format:'%C(yellow)%h%C(reset) %C(magenta)%<(20)%an%C(reset) %C(cyan)%ai%C(reset) %C(yellow)%d%C(reset) %s' @{u}..
+	d = difftool
+	files = diff-tree --oneline --name-status -r
+	puff = pull --ff-only
+	staged = ls-files --abbrev --stage
+	c = config --list --show-origin
+```
 
 ## Lavorare con il repository locale: add, commit, stash
 
