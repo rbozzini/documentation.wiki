@@ -25,3 +25,22 @@ Per creare una nuova build forzando l'aggiornamento, concatenare i due comandi:
 ## Plugin
 
 [Documentazione plugin](https://maven.apache.org/plugins/index.html)
+
+## Test
+
+Dipendenza Maven per junit:
+
+```
+<dependency>
+	<groupId>junit</groupId>
+	<artifactId>junit</artifactId>
+	<version>4.12</version>
+	<scope>test</scope>
+</dependency>
+```
+
+Per eseguire i test:
+
+    mvn test
+
+Report dei test in `<project-root>/target/surefire-reports`.
