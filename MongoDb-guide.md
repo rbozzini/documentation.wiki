@@ -67,3 +67,6 @@ Trova tutti i documenti che hanno il campo `rate` diverso da `UNRATED`.
 
 Trova tutti i documenti che hanno il campo `rate` che vale o `G` o `PG`.
 
+Using the `$in` operator, filter the `video.movieDetails` collection to determine how many movies list "Ethan Coen" or "Joel Coen" among their writers. Your filter should match all movies that list one of the Coen brothers as writers regardless of how many other writers are also listed. 
+
+    db.movieDetails.find({writers : {$in : ["Ethan Coen", "Joel Coen"]}}, {title:1, writers:1})
