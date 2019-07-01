@@ -328,6 +328,7 @@ Lista dei branch.
 | `git branch` | Elenco branch locali. In verde e con asterisco il branch corrente |
 | `git branch -r` | Elenco branch remoti. |
 | `git branch -a` | Elenco di tutti i branch, locali e remoti. |
+|`git checkout --track origin/branch_name`| Scaricare localmente un branch remoto |
 | `git checkout -b newbranch tag` | Creare un nuovo branch a partire da un tag |
 | `git branch -D branch_name` | Eliminare un branch localmente |
 | `git push --delete origin branch_name` | Eliminare un branch sul remote |
