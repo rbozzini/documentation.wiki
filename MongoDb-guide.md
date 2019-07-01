@@ -20,3 +20,50 @@ Apertura shell mongo client:
 
     cd <mongo-root>/bin
     ./mongo
+
+## Ricerche array
+
+    db.movieDetails.find({"writers":["Ethan Coen","Joel Coen"]})
+
+Ricerca esatta di documenti in cui l’array writers contiene esattamente quei due valori in quell’ordine.
+
+    db.movieDetails.find({"writers":"Ethan Coen"})
+
+Match con tutti i documenti in cui l’array writers contiene "Ethan Coen", in qualunque posizione e affiancato anche ad altri valori.
+
+    db.movieDetails.find({"writers.0":"Ethan Coen"})
+
+Match con tutti i documenti in cui l’array writers contiene "Ethan Coen" come primo elemento dell’array. 
+
+## Projection
+
+    db.movieDetails.find({"genres.1":"Western"}, {title:1})
+
+Filtra i campi  presentati nel result set.
+
+_id è sempre incluso nei result set. Per escluderlo esplicitamente:
+
+     db.movieDetails.find({"genres.1":"Western"}, {title:1, _id:0})
+
+## Operatori di ricerca
+
+    db.movieDetails.find({"runtime" : {$gt:90})
+
+Trova tutti i documenti che hanno il campo `runtime` maggiore di 90 (minuti).
+
+    db.movieDetails.find({"runtime" : {$gte:90, $lte:120}}
+
+Trova tutti i documenti che hanno il campo `runtime` maggiore/uguale di 90 (minuti) e minore/uguale.
+
+    db.movieDetails.find({"runtime" : {$gte:180}, "tomato.meter" : {$gte : 95}}
+
+Trova tutti i documenti che hanno il campo `runtime` maggiore/uguale di 180 (minuti) e `tomato.meter` maggiore/uguale a 95.
+
+    db.movieDetails.find({rated : {$ne : "UNRATED"}})
+
+Trova tutti i documenti che hanno il campo `rate` diverso da `UNRATED`.
+
+    db.movieDetails.find({rated : {$in : ["G", "PG"]}}
+
+Trova tutti i documenti che hanno il campo `rate` che vale o `G` o `PG`.
+
