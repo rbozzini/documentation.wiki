@@ -45,7 +45,7 @@ _id è sempre incluso nei result set. Per escluderlo esplicitamente:
 
      db.movieDetails.find({"genres.1":"Western"}, {title:1, _id:0})
 
-## Operatori di ricerca
+## Ricerca - Operatori di confronto
 
     db.movieDetails.find({"runtime" : {$gt:90})
 
