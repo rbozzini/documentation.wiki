@@ -257,9 +257,10 @@ Consente di riscrivere l'ultimo commit. Git non modifica il commit, ma lo sostit
 
 Consente di modificare solo il messaggio dell'ultimo commit (se non ci sono file nello stage).
 
+    git add .
     git commit --amend --no-edit
 
-Consente di aggiungere/modificare/eliminare file dall'ultimo commit senza modificare il messaggio.    
+Consente di aggiungere/modificare/eliminare file dall'ultimo commit senza modificare il messaggio.     
 
 ### Rebase
 
