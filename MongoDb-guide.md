@@ -86,3 +86,29 @@ Ritorna tutti i documenti che contengono un campo di nome 'a', inclusi quelli in
 
 Ritorna tutti i documenti per i quali il campo 'zipCode' è di tipo stringa.
 
+## Ricerca - Operatori logici
+
+[Operatori logici](https://docs.mongodb.com/manual/reference/operator/query-logical/)
+
+    db.inventory.find( { $or: [ { quantity: { $lt: 20 } }, { price: 10 } ] } )
+
+Le opzioni sono inserite in un array. Questo tipo di ricerche necessita di indici per essere performanti. Se non sono definiti degli indici, viene effettuato lo scan dell'intera collection. 
+
+Per definire gli indici:
+
+    db.inventory.createIndex( { quantity: 1 } )
+    db.inventory.createIndex( { price: 1 } )
+
+La seguente espressione:
+
+    db.inventory.find( { $and : [ { sale : true }, { qty : { $lt : 20 } } ] })
+
+è equivalente a:
+
+    db.inventory.find( { sale : true }, { qty : { $lt : 20 } } )
+
+L'operatore $and ha senso quando vogliamo specificare più condizioni sullo stesso campo (il JSON non consente di avere due volte lo stesso campo):
+
+   db.inventory.find( { $and: [ { price: { $ne: 1.99 } }, { price: { $exists: true } } ] } )
+
+
