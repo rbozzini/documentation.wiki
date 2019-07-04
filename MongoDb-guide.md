@@ -70,3 +70,19 @@ Trova tutti i documenti che hanno il campo `rate` che vale o `G` o `PG`.
 Using the `$in` operator, filter the `video.movieDetails` collection to determine how many movies list "Ethan Coen" or "Joel Coen" among their writers. Your filter should match all movies that list one of the Coen brothers as writers regardless of how many other writers are also listed. 
 
     db.movieDetails.find({writers : {$in : ["Ethan Coen", "Joel Coen"]}}, {title:1, writers:1})
+
+## Ricerca - Operatori Element: $exists e $type
+
+[Exists mongo docs](https://docs.mongodb.com/manual/reference/operator/query/exists/#op._S_exists)
+
+    db.records.find( { a: { $exists: true } } )
+
+Ritorna tutti i documenti che contengono un campo di nome 'a', inclusi quelli in cui 'a' vale `null`.
+
+[Type mongo docs](https://docs.mongodb.com/manual/reference/operator/query/type/#document-querying-by-data-type)
+
+    db.addressBook.find( { "zipCode" : { $type : 2 } } );
+    db.addressBook.find( { "zipCode" : { $type : "string" } } );
+
+Ritorna tutti i documenti per i quali il campo 'zipCode' è di tipo stringa.
+
