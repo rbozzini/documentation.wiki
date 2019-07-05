@@ -109,7 +109,7 @@ La seguente espressione:
 
 L'operatore $and ha senso quando vogliamo specificare più condizioni sullo stesso campo (il JSON non consente di avere due volte lo stesso campo):
 
-   db.inventory.find( { $and: [ { price: { $ne: 1.99 } }, { price: { $exists: true } } ] } )
+    db.inventory.find( { $and: [ { price: { $ne: 1.99 } }, { price: { $exists: true } } ] } )
 
 
 
