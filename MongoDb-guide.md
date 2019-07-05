@@ -112,3 +112,5 @@ L'operatore $and ha senso quando vogliamo specificare più condizioni sullo stes
    db.inventory.find( { $and: [ { price: { $ne: 1.99 } }, { price: { $exists: true } } ] } )
 
 
+
+
