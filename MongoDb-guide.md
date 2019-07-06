@@ -111,6 +111,53 @@ L'operatore $and ha senso quando vogliamo specificare più condizioni sullo stes
 
     db.inventory.find( { $and: [ { price: { $ne: 1.99 } }, { price: { $exists: true } } ] } )
 
+## Ricerche - Array Query Operators
 
+    db.movieDetails.find({genres: {$all: ["Comedy", "Crime", "Drama"]}}
 
+Ritorna tutti i documenti il cui campo array genres contiene tutti e tre i valori "Comedy", "Crime", "Drama". Può contenerne altri, ma questi devo essere tutti presente, in un ordine qualunque.
 
+    db.movieDetails.find({countries: {$size: 1}})
+
+Ritorna tutti i documenti il cui campo array countries ha dimensione 1.
+
+Operatore `$elemMatch`. Dato il seguente campo array:
+
+```
+boxOffice: [ { "country": "USA", "revenue": 228.4 },
+             { "country": "Australia", "revenue": 19.6 },
+             { "country": "UK", "revenue": 33.9 },
+             { "country": "Germany", "revenue": 16.2 },
+             { "country": "France", "revenue": 19.8 } ]
+```
+
+La query:
+
+    db.movieDetails.find({"boxOffice.country": "Germany", "boxOffice.revenue": {$gt: 17}})
+
+rende il documento perché esiste un elemento nell'array con valore "country": "Germany":
+
+    { "country": "Germany", "revenue": 16.2 }
+
+e elementi con valore "boxOffice.revenue": {$gt: 17}:
+
+    { "country": "USA", "revenue": 228.4 }
+    { "country": "Australia", "revenue": 19.6 }
+    { "country": "UK", "revenue": 33.9 }
+    { "country": "France", "revenue": 19.8 }
+    
+Ma se volessimo trovare tutti i documenti che contengono in boxOffice un elemento che soddisfa entrambe le condizioni dovremmo utilizzare l'operatore $elemMatch:
+
+    db.movieDetails.find({boxOffice: {$elemMatch: {"country": "Germany", "revenue": {$gt: 17}}}})
+
+In questo caso la query quindi non tornerebbe alcun valore perché l'unico documento che contiene il campo boxOffice non soddisfa il criterio di ricerca. Se invece scrivessimo:
+
+    db.movieDetails.find({boxOffice: {$elemMatch: {"country": "Germany", "revenue": {$gt: 16}}}})
+
+tornerebbe il nostro documento.
+
+## Ricerche testuali
+
+    db.movieDetails.find({"awards.text": {$regex: /^Won .* /}}
+
+Ritorna tutti i documenti il cui campo "awards.text" inizia con la stringa "Won ".
