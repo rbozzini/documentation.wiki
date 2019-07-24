@@ -188,3 +188,26 @@ Arrays.asList(
     include("title", "imdb.rating"))), 
     group(-1L, avg("avg_rating", "$imdb.rating")))
 ```
+
+## Aggregation Builder
+
+Pipeline con un solo stage: tutti i film portoghesi:
+
+```java
+String country = "Portugal";
+
+// express the match criteria
+Bson countryPT = Filters.eq("countries", country);
+
+List<Bson> pipeline = new ArrayList<>();
+Bson matchStage = Aggregates.match(countryPT);
+
+// add the matchStage to the pipeline
+pipeline.add(matchStage);
+
+AggregateIterable<Document> iterable = moviesCollection.aggregate(pipeline);
+
+// collect all movies into an array list
+List<Document> builderMatchStageResults = new ArrayList<>();
+iterable.into(builderMatchStageResults);
+```
