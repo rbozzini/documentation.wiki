@@ -161,3 +161,30 @@ tornerebbe il nostro documento.
     db.movieDetails.find({"awards.text": {$regex: /^Won .* /}}
 
 Ritorna tutti i documenti il cui campo "awards.text" inizia con la stringa "Won ".
+
+## Aggregation
+
+Media di imdv di tutti i film usciti nel 1991. Pipeline:
+
+```
+[{$match: {
+  year : 1991
+}}, {$project: {
+  _id : 0, title : 1, "imdb.rating" : 1
+}}, {$group: {
+  _id: -1,
+  avg_rating: {
+    "$avg" : "$imdb.rating" 
+  }
+}}]
+```
+
+Traduzione in Java:
+
+```
+Arrays.asList(
+    match(eq("year", 1991L)), 
+    project(fields(excludeId(), 
+    include("title", "imdb.rating"))), 
+    group(-1L, avg("avg_rating", "$imdb.rating")))
+```
