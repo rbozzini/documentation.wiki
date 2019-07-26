@@ -164,7 +164,7 @@ tornerebbe il nostro documento.
 
 Ritorna tutti i documenti il cui campo "awards.text" inizia con la stringa "Won ".
 
-# POJO
+# Object-Document Mapper (ODM)
 
 Il driver mongo mette a disposizione strumenti utili a mappare i Bson in classi java (pojo) e viceversa. 
 
@@ -186,18 +186,13 @@ MongoCollection<ActorBasic> actors =
 
 Creiamo una query per ricercare un attore dato il suo id:
 
+```java
 Bson queryFilter = new Document("_id", actor1Id);
 
-    // use our query to pipe our document into an ActorBasic object in one
-    // quick line
-    ActorBasic pojoActor = actors.find(queryFilter).iterator().tryNext();
-
-    // make sure this worked and our object isn't empty
-    Assert.assertNotNull(pojoActor);
-
-    // let's also assert the type of Object, to make sure that we are
-    // indeed creating an ActorBasic
-    Assert.assertTrue(pojoActor instanceof ActorBasic);
+// use our query to pipe our document into an ActorBasic object in one
+// quick line
+ActorBasic pojoActor = actors.find(queryFilter).iterator().tryNext();
+```
 
 
 
