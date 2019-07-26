@@ -1,4 +1,4 @@
-# MongoDb
+# Note per l'installazione
 
 ## Basics
 
@@ -20,6 +20,8 @@ Apertura shell mongo client:
 
     cd <mongo-root>/bin
     ./mongo
+
+# Ricerche con la mongo shell
 
 ## Ricerche array
 
@@ -162,6 +164,8 @@ tornerebbe il nostro documento.
 
 Ritorna tutti i documenti il cui campo "awards.text" inizia con la stringa "Won ".
 
+# Aggregation framework
+
 ## Aggregation
 
 Media di imdv di tutti i film usciti nel 1991. Pipeline:
@@ -191,7 +195,7 @@ Arrays.asList(
 
 ## Aggregation Builder
 
-Pipeline con un solo stage: tutti i film portoghesi:
+Pipeline con un solo stage. Tutti i film portoghesi:
 
 ```java
 String country = "Portugal";
@@ -211,112 +215,92 @@ AggregateIterable<Document> iterable = moviesCollection.aggregate(pipeline);
 List<Document> builderMatchStageResults = new ArrayList<>();
 iterable.into(builderMatchStageResults);
 ```
+Per ogni film prodotto in Portogallo, quante volte un membro del cast ha partecipato ad un film in Portogallo. In mongo shell:
+
+```
+ db.movies.aggregate([
+   {$match: {countries: "Portugal"}},
+   {$unwind: "$cast"},
+   {$group: {_id: "$cast", gigs: {$sum: 1}}}
+])
+```
+In Java:
 
 ```java
-    List<Bson> pipeline = new ArrayList<>();
+List<Bson> pipeline = new ArrayList<>();
 
-    /*
-    For all movies produced in Portugal, sum the number of times
-    a particular cast member gets to visit such a lovely place. How
-    many times has an individual cast member, participated in a movie
-    produced in this country. And ofcourse, let's not forget to return the
-    results sorted Ascending regarding the number of gigs.
-    In the mongo shell this question would be answered by the following
-    aggregation:
-    db.movies.aggregate([
-        {$match: {countries: "Portugal"}},
-        {$unwind: "$cast"},
-        {$group: {_id: "$cast", gigs: {$sum: 1}}}
-    ])
-    For that we are going to need:
-    */
+/*
+- $match to find all movies produced in portugal
+*/
+String country = "Portugal";
+Bson countryPT = Filters.eq("countries", country);
+Bson matchStage = Aggregates.match(countryPT);
 
-    /*
-    - $match to find all movies produced in portugal
-     */
-    String country = "Portugal";
-    Bson countryPT = Filters.eq("countries", country);
-    Bson matchStage = Aggregates.match(countryPT);
+/*
+- $unwind the elements of the $cast array
+*/
+Bson unwindCastStage = Aggregates.unwind("$cast");
 
-    /*
-    - $unwind the elements of the $cast array
-     */
-    Bson unwindCastStage = Aggregates.unwind("$cast");
+/*
+- $group based on cast name and count the number of times a cast
+member appears in the result set
+*/
+// group by cast members
+String groupIdCast = "$cast";
 
-    /*
-    - $group based on cast name and count the number of times a cast
-    member appears in the result set
-     */
-    // group by cast members
-    String groupIdCast = "$cast";
+// use $sum accumulator to sum 1 for each cast member appearance.
+BsonField sum1 = Accumulators.sum("count", 1);
 
-    /*
-    Group operations are in place to do some sort of accumulation
-    operation.
-    Operations like $sum, $avg, $min, $max ... are good candidates to be
-    used along side group operations, and there is a java builder for that.
-    @see com.mongodb.client.model.Accumulators handles all accumulation
-    operations.
-     */
+// adding both group _id and accumulators
+Bson groupStage = Aggregates.group(groupIdCast, sum1);
 
-    // use $sum accumulator to sum 1 for each cast member appearance.
-    BsonField sum1 = Accumulators.sum("count", 1);
+/*
+- $sort based on the new computed field `gigs`
+*/
 
-    // adding both group _id and accumulators
-    Bson groupStage = Aggregates.group(groupIdCast, sum1);
+// create the sort order using Sorts builder
+Bson sortOrder = Sorts.descending("count");
+// pass the sort order to the sort stage builder
+Bson sortStage = Aggregates.sort(sortOrder);
 
-    /*
-    - $sort based on the new computed field `gigs`
-     */
+/*
+With all these stages, we are now ready to call our aggregate method
+with a bit more complex of a pipeline than a single $match stage.
+*/
+pipeline.add(matchStage);
+pipeline.add(unwindCastStage);
+pipeline.add(groupStage);
+pipeline.add(sortStage);
 
-    // create the sort order using Sorts builder
-    Bson sortOrder = Sorts.descending("count");
-    // pass the sort order to the sort stage builder
-    Bson sortStage = Aggregates.sort(sortOrder);
+AggregateIterable<Document> iterable = moviesCollection.aggregate(pipeline);
 
-    /*
-    With all these stages, we are now ready to call our aggregate method
-    with a bit more complex of a pipeline than a single $match stage.
-     */
+List<Document> groupByResults = new ArrayList<>();
+for (Document doc : iterable) {
+    System.out.println(doc);
+    groupByResults.add(doc);
+}
+```
 
-    pipeline.add(matchStage);
-    pipeline.add(unwindCastStage);
-    pipeline.add(groupStage);
-    pipeline.add(sortStage);
+L'aggregation framework mette a disposizione stage che combinano altri stage. Un esempio è `$sortByCount` che combina $group, $sum e $sort:
 
-    AggregateIterable<Document> iterable = moviesCollection.aggregate(pipeline);
+```java
+List<Bson> shorterPipeline = new ArrayList<>();
 
-    List<Document> groupByResults = new ArrayList<>();
-    for (Document doc : iterable) {
-      System.out.println(doc);
-      groupByResults.add(doc);
-    }
+// we already have built booth $match and $unwind stages
+shorterPipeline.add(matchStage);
+shorterPipeline.add(unwindCastStage);
 
-    /*
-    The aggregation framework also provides stages that combine
-    operations that are typically expressed by several stages.
-    For example, $sortByCount, combines both the $group with a $sum
-    accumulator with a $sort stage.
-    Don't believe me? Well, let's check it out!
-     */
+// create the $sortByCountStage
+Bson sortByCount = Aggregates.sortByCount("$cast");
 
-    List<Bson> shorterPipeline = new ArrayList<>();
+// append $sortByCount stage to shortPipeline
+shorterPipeline.add(sortByCount);
 
-    // we already have built booth $match and $unwind stages
-    shorterPipeline.add(matchStage);
-    shorterPipeline.add(unwindCastStage);
+// list to collect shorterPipeline results
+List<Document> sortByCountResults = new ArrayList<>();
 
-    // create the $sortByCountStage
-    Bson sortByCount = Aggregates.sortByCount("$cast");
-
-    // append $sortByCount stage to shortPipeline
-    shorterPipeline.add(sortByCount);
-
-    // list to collect shorterPipeline results
-    List<Document> sortByCountResults = new ArrayList<>();
-
-    for (Document doc : moviesCollection.aggregate(shorterPipeline)) {
-      System.out.println(doc);
-      sortByCountResults.add(doc);
-    }
+for (Document doc : moviesCollection.aggregate(shorterPipeline)) {
+    System.out.println(doc);
+    sortByCountResults.add(doc);
+}
 ```
