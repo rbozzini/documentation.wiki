@@ -164,6 +164,43 @@ tornerebbe il nostro documento.
 
 Ritorna tutti i documenti il cui campo "awards.text" inizia con la stringa "Won ".
 
+# POJO
+
+Il driver mongo mette a disposizione strumenti utili a mappare i Bson in classi java (pojo) e viceversa. 
+
+## Codec registry
+
+Codec registry è una factory di Codec. I Codec sono astrazione che sanno come convertire un BSON in un tipo di dato. I Codec possono essere default o custom. `PojoCodecProvider` consente di registrare i pojo. 
+
+Istanziamo un CodecRegistry utilizzando il default pojo provider e utilizziamolo per definire un pojo che mappi la collection `actors` nella classe `ActorBasic`:
+
+```java
+CodecRegistry pojoCodecRegistry =
+    fromRegistries(
+        MongoClientSettings.getDefaultCodecRegistry(),
+        fromProviders(PojoCodecProvider.builder().automatic(true).build()));
+
+MongoCollection<ActorBasic> actors =
+    testDb.getCollection("actors", ActorBasic.class).withCodecRegistry(pojoCodecRegistry);
+```
+
+Creiamo una query per ricercare un attore dato il suo id:
+
+Bson queryFilter = new Document("_id", actor1Id);
+
+    // use our query to pipe our document into an ActorBasic object in one
+    // quick line
+    ActorBasic pojoActor = actors.find(queryFilter).iterator().tryNext();
+
+    // make sure this worked and our object isn't empty
+    Assert.assertNotNull(pojoActor);
+
+    // let's also assert the type of Object, to make sure that we are
+    // indeed creating an ActorBasic
+    Assert.assertTrue(pojoActor instanceof ActorBasic);
+
+
+
 # Aggregation framework
 
 ## Aggregation
