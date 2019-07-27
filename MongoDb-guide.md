@@ -340,4 +340,7 @@ for (Document doc : moviesCollection.aggregate(shorterPipeline)) {
 
 TODO
 * /mflix/src/test/java/mflix/lessons/UsingAggregationBuilders.java
+* /mflix/src/test/java/mflix/lessons/BasicReads.java
+* /mflix/src/test/java/mflix/lessons/BasicWrites.java
 * /mflix/src/test/java/mflix/lessons/CursorMethodsAndAggEquivalents.java
+* /mflix/src/test/java/mflix/lessons/UpdateOperators.java
