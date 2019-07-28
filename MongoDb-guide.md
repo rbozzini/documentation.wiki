@@ -345,3 +345,27 @@ TODO
 * /mflix/src/test/java/mflix/lessons/CursorMethodsAndAggEquivalents.java
 * /mflix/src/test/java/mflix/lessons/UpdateOperators.java
 * $lookup (compass aggregation)
+
+Esempio lookup:
+
+```
+[{$match: {
+  year : {'$gte' :1980, '$lt' : 1990}
+}}, {$lookup: {
+  from: 'comments',
+  let: { 'id' : '$_id'},
+  pipeline: [
+    {'$match':
+       {'$expr' : {'$eq': [ '$movie_id', '$$id']}}
+    },
+    {
+      '$count' : 'count'
+    } 
+  ],
+  as: 'movie_comments'
+}}]
+```
+
+```java
+
+```
