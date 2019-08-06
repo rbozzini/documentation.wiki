@@ -16,7 +16,7 @@
 - [Riscrivere la storia](#riscrivere-la-storia)
   * [Amend](#amend)
   * [Rebase](#rebase)
-  * [Git relog](#git-relog)
+  * [Revert e reset](#git-revert-e-reset)
 - [Cherry pick](#cherry-pick)
 - [Log](#log)
   * [Opzioni applicabili](#opzioni-applicabili)
