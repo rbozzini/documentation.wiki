@@ -272,9 +272,53 @@ Permette di riordinare i commit.
 
 Un utilizzo tipico consiste nel ripulire la history di un feature branch prima di rientrare in develop. Consente di eliminare commit obsoleti, o collassare insieme commit ininfluenti.
 
-### Git relog
+### Git revert e reset
 
-to be done!
+    git revert HEAD
+
+Elimina l'ultimo commit aggiungendo un commit che lo annulla. Serve per agire sull'ultimo commit quando è già stato effettuatu un push.
+
+    git reflog
+
+Permette di visualizzare le ultime azioni effettuate. Esempio:
+
+```
+3ab58ae (HEAD -> master, origin/master, origin/HEAD) HEAD@{0}: commit: Ticket handling errors (inizio)
+e6929e6 HEAD@{1}: commit: Finita migration
+e259f1c HEAD@{2}: commit: Capitolo 2
+79911b7 HEAD@{3}: pull: Fast-forward
+eb7a02a HEAD@{4}: pull: Fast-forward
+a9874fc HEAD@{5}: pull: Fast-forward
+91ea3a7 HEAD@{6}: reset: moving to HEAD
+91ea3a7 HEAD@{7}: pull: Fast-forward
+89bdf6b HEAD@{8}: commit: Esempi Consumer
+1100e55 HEAD@{9}: commit: Consumer
+83f6219 HEAD@{10}: pull: Fast-forward
+50f23a2 HEAD@{11}: pull: Fast-forward
+7f063f8 HEAD@{12}: pull: Fast-forward
+8f560eb HEAD@{13}: pull: Fast-forward
+64c3c0d HEAD@{14}: clone: from https://github.com/rbozzini/java-performance.git
+
+```
+
+Il seguente comando:
+
+    git reset --hard HEAD@{Your offset of choice}
+
+permette di tornare al momento prescelto. 
+
+Un comando molto magico:
+
+    git reset $(git merge-base master $(git rev-parse --abbrev-ref HEAD))
+
+Si tratta in realtà di tre comandi in cascata:
+
+`git rev-parse --abbrev-ref HEAD` rende il nome del branch corrente.  
+`git merge-base master $(name of your branch)` cerca il miglior nodo padre tra il branch master e il branch in cui ci si trova. Si tratta spesso del momento in cui si è creato il branch. Il comando rende l'hash.
+`git reset $(hash of the branch creation)` undo di tutti i commit, i merge, i rebase, ecc, ma mantiene le proprie modifiche ai file.
+
+
+
 
 ## Cherry pick
 
