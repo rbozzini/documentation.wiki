@@ -314,7 +314,7 @@ Un comando molto magico:
 Si tratta in realtà di tre comandi in cascata:
 
 `git rev-parse --abbrev-ref HEAD` rende il nome del branch corrente.  
-`git merge-base master $(name of your branch)` cerca il miglior nodo padre tra il branch master e il branch in cui ci si trova. Si tratta spesso del momento in cui si è creato il branch. Il comando rende l'hash.
+`git merge-base master $(name of your branch)` cerca il miglior nodo padre tra il branch master e il branch in cui ci si trova. Si tratta spesso del momento in cui si è creato il branch. Il comando rende l'hash.  
 `git reset $(hash of the branch creation)` undo di tutti i commit, i merge, i rebase, ecc, ma mantiene le proprie modifiche ai file.
 
 
