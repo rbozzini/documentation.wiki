@@ -112,6 +112,8 @@ Permette di progettare il contenuto di un container.
 
 ## Istruzioni Dockerfile
 
+| cmd | descr |
+| --- | --- |
 | `FROM` | specifies the base (parent) image. |
 | `LABEL` |provides metadata. Good place to include maintainer info. |
 | `ENV` | sets a persistent environment variable. |
