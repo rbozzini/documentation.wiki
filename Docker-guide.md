@@ -13,7 +13,7 @@
 
 # Build e run (docker file)
 
-La cartella doodle/cheers2019 contiene I sorgenti dell'immagine. Eseguo la build per creare l'immagine a partire dai sorgenti:
+La cartella `doodle/cheers2019` contiene I sorgenti dell'immagine. Eseguo la build per creare l'immagine a partire dai sorgenti:
 
     docker build -t bozzini/cheers2019 .
 
