@@ -1,7 +1,11 @@
-## Riferimenti
+# Riferimenti
+
+## Le basi
 
 - [Install docker](https://www.docker.com/products/docker-desktop)
 - [Tutorial](https://docs.docker.com/get-started/)
+
+## Corso su Medium
 
 - [Learn Enough Docker to be Useful - Part 1: The Conceptual Landscape](https://towardsdatascience.com/learn-enough-docker-to-be-useful-b7ba70caeb4b)
 - [Learn Enough Docker to be Useful - Part 2: A Delicious Dozen Docker Terms You Need to Know](https://towardsdatascience.com/learn-enough-docker-to-be-useful-1c40ea269fa8)
@@ -9,11 +13,13 @@
 
 # Build e run
 
-La cartella doodle/cheers2019 contiene una applicazione dockerizzata. Eseguo la build per...
+La cartella doodle/cheers2019 contiene I sorgenti dell'immagine. Eseguo la build per creare l'immagine a partire dai sorgenti:
 
     docker build -t bozzini/cheers2019 .
 
 bozzini/cheers2019 è il nome che voglio attribuire al processo, . è la locazione del container.
+
+Posso verificare la creazione dell'immagine chiedendo a docker la lista delle immagini disponibili con `docker image ls`.
 
 Per eseguire l'applicazione contenuta nel container:
 
