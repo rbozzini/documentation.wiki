@@ -28,6 +28,23 @@
 | `docker run hello-world` | Test versione di docker installata. |
 | `docker image ls` | Elenco immagini installate. |
 | `docker container ls`<br>`docker container ls --all`<br>`docker container ls -aq` | List Docker containers (running, all, all in quiet mode) |
+| `docker build -t friendlyhello .` |  Create image using this directory's dockerfile |
+| `docker run -p 4000:80 friendlyhello` |  Run "friendlyhello" mapping port 4000 to 80 |
+| `docker run -d -p 4000:80 friendlyhello` |  Same thing, but in detached mode |
+| `docker container ls` |  List all running containers |
+| `docker container ls -a` |  List all containers, even those not running |
+| `docker container stop <hash>` |  Gracefully stop the specified container |
+| `docker container kill <hash>` |  Force shutdown of the specified container |
+| `docker container rm <hash>` |  Remove specified container from this machine |
+| `docker container rm $(docker container ls -a -q)` |  Remove all containers |
+| `docker image ls -a` |  List all images on this machine |
+| `docker image rm <image id>` |  Remove specified image from this machine |
+| `docker image rm $(docker image ls -a -q)` |  Remove all images from this machine |
+| `docker login` |  Log in this CLI session using your docker credentials |
+| `docker tag <image> username/repository:tag` |  Tag <image> for upload to registry |
+| `docker push username/repository:tag` |  Upload tagged image to registry |
+| `docker run username/repository:tag` |  Run image from a registry |
+
 
 
 # Quick build & run (docker file)
@@ -45,3 +62,47 @@ Per eseguire l'applicazione contenuta nel container:
     docker run -it --rm bozzini/cheers2019
 
 Con `docker ps` posso verificare la presenza del processo.
+
+-p consente di mappare le porte:
+
+    docker run -p 4000:80 friendlyhello
+
+Qui la porta esposta del container viene mappata nella porta 4000 esternamente al container.
+
+Per eseguire il container in background detached mode:
+
+    docker run -d -p 4000:80 friendlyhello
+
+Con docker container ls (o docker ps) visualizzo i processi attivi:
+
+```
+$ docker ps
+CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS                  NAMES
+04a18bc7792d        friendlyhello       "python app.py"     21 seconds ago      Up 20 seconds       0.0.0.0:4000->80/tcp   clever_gauss
+```
+
+Utilizzando il `CONTAINER ID` visualizzato con docker ps posso fermare il container:
+
+    docker container stop 04a18bc7792d
+
+# Pubblicare un'immagine
+
+Prima di pubblicare un'immagine è necessario targarla:
+
+    docker tag image username/repository:tag
+
+Esempio:
+
+    docker tag friendlyhello bozzini/get-started:part2
+
+Per pubblicare l'immagine:
+
+    docker push username/repository:tag
+
+Per eseguire l'immagine dal repository remoto:
+
+    docker run -p 4000:80 username/repository:tag
+
+# Dockerfile
+
+Permette di progettare il contenuto di un container.
