@@ -108,7 +108,9 @@ Per eseguire l'immagine dal repository remoto:
 
 # Dockerfile
 
-Permette di progettare il contenuto di un container.
+Permette di progettare il contenuto di un container. Nel Dockerfile vengono inserite le istruzioni necessario per eseguire la build dell'immagine che verrà utilizzata per creare il container. 
+
+Recall that a container is built from a series of layers. Each layer is read only, except the final container layer that sits on top of the others. The Dockerfile tells Docker which layers to add and in which order to add them
 
 ## Istruzioni Dockerfile
 
