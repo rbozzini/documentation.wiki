@@ -12,7 +12,7 @@
 - [Learn Enough Docker to be Useful - Part 3: A Dozen Dandy Dockerfile Instructions](https://towardsdatascience.com/learn-enough-docker-to-be-useful-b0b44222eef5)
 
 
-# Build e run (docker file)
+# Quick build & run (docker file)
 
 La cartella `doodle/cheers2019` contiene I sorgenti dell'immagine. Eseguo la build per creare l'immagine a partire dai sorgenti:
 
