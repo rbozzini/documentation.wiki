@@ -5,6 +5,8 @@
   * [Serie su Medium](#serie-su-medium)
 - [Comandi utili](#comandi-utili)
 - [Quick build & run (docker file)](#quick-build--run-docker-file)
+- [Pubblicare un'immagine](pubblicare-unimmagine)
+- [Dockerfile](dockerfile)
 
 # Riferimenti
 
