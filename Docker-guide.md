@@ -5,6 +5,17 @@
 - [Install docker](https://www.docker.com/products/docker-desktop)
 - [Tutorial](https://docs.docker.com/get-started/)
 
+## Comandi utili
+
+| cmd | descr |
+| --- | --- |
+| `docker -- version` | Versione di docker installata. |
+| `docker info` | Informazioni più dettagliate sulla versione di docker installata. |
+| `docker run hello-world` | Test versione di docker installata. |
+| `docker image ls` | Elenco immagini installate. |
+| `docker container ls`<br>`docker container ls --all`<br>`docker container ls -aq` | List Docker containers (running, all, all in quiet mode) |
+
+
 ## Serie su Medium
 
 - [Learn Enough Docker to be Useful - Part 1: The Conceptual Landscape](https://towardsdatascience.com/learn-enough-docker-to-be-useful-b7ba70caeb4b)
