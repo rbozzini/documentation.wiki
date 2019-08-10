@@ -17,7 +17,7 @@ La cartella `doodle/cheers2019` contiene I sorgenti dell'immagine. Eseguo la bui
 
     docker build -t bozzini/cheers2019 .
 
-bozzini/cheers2019 è il nome che voglio attribuire al processo, . è la locazione del container.
+`bozzini/cheers2019` è il nome che voglio attribuire al processo, . è la locazione del container.
 
 Posso verificare la creazione dell'immagine chiedendo a docker la lista delle immagini disponibili con `docker image ls`.
 
