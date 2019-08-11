@@ -112,7 +112,11 @@ Per eseguire l'immagine dal repository remoto:
 
 Permette di progettare il contenuto di un container. Nel Dockerfile vengono inserite le istruzioni necessario per eseguire la build dell'immagine che verrà utilizzata per creare il container. 
 
-Recall that a container is built from a series of layers. Each layer is read only, except the final container layer that sits on top of the others. The Dockerfile tells Docker which layers to add and in which order to add them
+Un container è costruito su una serie di layer. Tutti i layer sono readonly ad eccezione del container finale situato in cima alla stratificazione. Dockerfile fornisce le istruzioni necessarie per costruire la pila di layer.
+
+Una istruzione nel Dockerfile è costituita da un comando a lettere maiuscole seguito dagli argomenti. 
+
+Le uniche istruzioni in grado di creare layer sono `FROM`, `RUN`, `COPY`, e `ADD`.
 
 ## Istruzioni Dockerfile
 
@@ -130,3 +134,51 @@ Recall that a container is built from a series of layers. Each layer is read onl
 | `ENTRYPOINT` | provides command and arguments for an executing container. Arguments persist.  |
 | `EXPOSE` | exposes a port. |
 | `VOLUME` | creates a directory mount point to access and store persistent data. |
+
+
+    FROM ubuntu:18.04
+
+Richiede di utilizzare una precisa immagine di base, detta anche immagine _parent_. ubuntu è il nome di un Docker repository che fornisce immagini del sistema operativo Ubuntu, mentre il tag 18.04 individua la versione da scaricare.
+
+```
+FROM python:3.7.2-alpine3.8
+LABEL maintainer="jeffmshale@gmail.com"
+ENV ADMIN="jeff"
+RUN apk update && apk upgrade && apk add bash
+COPY . ./app
+ADD https://raw.githubusercontent.com/discdiver/pachy-vid/master/sample_vids/vid1.mp4 \
+/my_app_directory
+RUN ["mkdir", "/a_directory"]
+CMD ["python", "./my_script.py"]
+```
+
+`RUN` è utilizzata per installare pacchetti all'interno dell'immagine. Nell'esempio, `apk update && apk upgrade` eseguono l'update dei pacchetti dall'immagine parent. `&& apk add bash` richiede l'installazione di _bash_.
+
+`RUN` può utilizzare una sintassi `JSON` array per specificare comandi da lanciare. Ad esempio `RUN ["mkdir", "/a_directory"]` crea una directory.
+
+`COPY` permette di copiare file e cartelle dalla directory di build in una cartella nel container. `COPY . ./app` copia il contenuto della cartella di build all'interno della cartella `app` del container. Se la cartella nel container non esiste viene creata.
+
+`ADD` è equivalente a `COPY` e in più:
+- Permette di copiare file da una locazione remota all'interno del container
+- Permette di estrarre archivi TAR.
+
+`CMD` fornisce a Docker un comando da eseguire quanto è partito. Non viene eseguito quindi in fase di build. E' possibile specificare un solo comando CMD in un Dockerfile.
+
+```
+FROM python:3.7.2-alpine3.8
+LABEL maintainer="jeffmshale@gmail.com"
+# Install dependencies
+RUN apk add --update git
+# Set current working directory
+WORKDIR /usr/src/my_app_directory
+# Copy code from your local context to the image working directory
+COPY . .
+# Set default value for a variable
+ARG my_var=my_default_value
+# Set code to run at container run time
+ENTRYPOINT ["python", "./app/my_script.py", "my_var"]
+# Expose our port to the world
+EXPOSE 8000
+# Create a volume for data storage
+VOLUME /my_volume
+```
