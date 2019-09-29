@@ -403,10 +403,10 @@ Per descrivere una struttura gerarchica.
 }
 ```
 
-NO - All ancestors of X (tutta la gerarchia)
-OK - Children of Y
-NO - Children of Z (tutta la gerarchia)
-OK - Modificare tutti quelli che rispondono a N in modo che rispondano a P
+NO - All ancestors of X (tutta la gerarchia). 
+OK - Children of Y. 
+NO - Children of Z (tutta la gerarchia). 
+OK - Modificare tutti quelli che rispondono a N in modo che rispondano a P.   
 
 ### Child References
 
@@ -432,10 +432,10 @@ OK - Modificare tutti quelli che rispondono a N in modo che rispondano a P
 }
 ```
 
-NO - All ancestors of X (tutta la gerarchia)
-NO - Children of Y
-OK - Children of Z (tutta la gerarchia)
-NO - Modificare tutti quelli che rispondono a N in modo che rispondano a P
+NO - All ancestors of X (tutta la gerarchia). 
+NO - Children of Y. 
+OK - Children of Z (tutta la gerarchia). 
+NO - Modificare tutti quelli che rispondono a N in modo che rispondano a P. 
 
 
 ### Array of Ancestors
@@ -463,10 +463,10 @@ NO - Modificare tutti quelli che rispondono a N in modo che rispondano a P
 }
 ```
 
-OK - All ancestors of X (tutta la gerarchia)
-OK - Children of Y
-NO - Children of Z (tutta la gerarchia)
-NO - Modificare tutti quelli che rispondono a N in modo che rispondano a P
+OK - All ancestors of X (tutta la gerarchia). 
+OK - Children of Y. 
+NO - Children of Z (tutta la gerarchia). 
+NO - Modificare tutti quelli che rispondono a N in modo che rispondano a P. 
 
 ### Materialized Paths
 
@@ -490,17 +490,19 @@ Ricerche con regular expresiones.
 }
 ```
 
-OK - All ancestors of X (tutta la gerarchia)
-NO - Children of Y
-NO - Children of Z (tutta la gerarchia)
-NO - Modificare tutti quelli che rispondono a N in modo che rispondano a P
+OK - All ancestors of X (tutta la gerarchia). 
+NO - Children of Y. 
+NO - Children of Z (tutta la gerarchia). 
+NO - Modificare tutti quelli che rispondono a N in modo che rispondano a P. 
 
 ### Ancestor Array + Parent Reference
 
 Approccio misto
 
+```
 {
   name: "Umbrellas",
   parent: "Fashion",
   ancestors: ["Swang","Fashion"]
 }
+```
