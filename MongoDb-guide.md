@@ -369,3 +369,107 @@ Esempio lookup:
 ```java
 
 ```
+
+# Data Modeling Pattern
+
+## Tree Pattern
+
+Per descrivere una struttura gerarchica.
+
+
+
+### Parent References
+
+```
+{
+  name: "Office",
+  parent: "Swang"
+}
+```
+
+```
+{
+  "_id": "<objectId>",
+  "name": "<string>",
+  "role": "<string>",
+  "department": {
+    "name": "<string>",
+    "id": "<objectId>"
+  },
+  "reports_to": {
+    "id": "<objectId>",
+    "name": "<string>"
+  }
+}
+```
+
+NO - All ancestors of X (tutta la gerarchia)
+OK - Children of Y
+NO - Children of Z (tutta la gerarchia)
+OK - Modificare tutti quelli che rispondono a N in modo che rispondano a P
+
+### Child References
+
+```
+{
+  "_id": "<objectId>",
+  "name": "<string>",
+  "role": "<string>",
+  "department": {
+    "name": "<string>",
+    "id": "<objectId>"
+  },
+  "reports": [
+    { "id": "<objectId>", "name": "<string>" }
+  ]
+}
+```
+
+NO - All ancestors of X (tutta la gerarchia)
+NO - Children of Y
+OK - Children of Z (tutta la gerarchia)
+NO - Modificare tutti quelli che rispondono a N in modo che rispondano a P
+
+
+### Array of Ancestors
+
+```
+{
+  "_id": "<objectId>",
+  "name": "<string>",
+  "role": "<string>",
+  "department": {
+    "name": "<string>",
+    "id": "<objectId>"
+  },
+  "reports_to": [
+    { "id": "<objectId>", "name": "<string>" }
+  ]
+}
+```
+
+OK - All ancestors of X (tutta la gerarchia)
+OK - Children of Y
+NO - Children of Z (tutta la gerarchia)
+NO - Modificare tutti quelli che rispondono a N in modo che rispondano a P
+
+### Materialized Paths
+
+```
+{
+  "_id": "<objectId>",
+  "name": "<string>",
+  "role": "<string>",
+  "department": {
+    "name": "<string>",
+    "id": "<objectId>"
+  },
+  "reports_to": "<string>/<string>/<string>"
+}
+```
+
+OK - All ancestors of X (tutta la gerarchia)
+NO - Children of Y
+NO - Children of Z (tutta la gerarchia)
+NO - Modificare tutti quelli che rispondono a N in modo che rispondano a P
+
