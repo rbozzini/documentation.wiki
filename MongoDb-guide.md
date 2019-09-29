@@ -412,6 +412,13 @@ OK - Modificare tutti quelli che rispondono a N in modo che rispondano a P
 
 ```
 {
+  name: "Office",
+  children: ["Books", "Electronics", "Stickers"]
+}
+```
+
+```
+{
   "_id": "<objectId>",
   "name": "<string>",
   "role": "<string>",
@@ -435,6 +442,14 @@ NO - Modificare tutti quelli che rispondono a N in modo che rispondano a P
 
 ```
 {
+  name: "Books",
+  ancestors: ["Swang", "Office"]
+}
+```
+
+
+```
+{
   "_id": "<objectId>",
   "name": "<string>",
   "role": "<string>",
@@ -455,6 +470,13 @@ NO - Modificare tutti quelli che rispondono a N in modo che rispondano a P
 
 ### Materialized Paths
 
+Ricerche con regular expresiones.
+
+{
+  name: "Books",
+  ancestors: ".Swang.Office"
+}
+
 ```
 {
   "_id": "<objectId>",
@@ -473,3 +495,12 @@ NO - Children of Y
 NO - Children of Z (tutta la gerarchia)
 NO - Modificare tutti quelli che rispondono a N in modo che rispondano a P
 
+### Ancestor Array + Parent Reference
+
+Approccio misto
+
+{
+  name: "Umbrellas",
+  parent: "Fashion",
+  ancestors: ["Swang","Fashion"]
+}
