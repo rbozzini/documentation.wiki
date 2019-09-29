@@ -465,7 +465,7 @@ NO - Modificare tutti quelli che rispondono a N in modo che rispondano a P.
 
 OK - All ancestors of X (tutta la gerarchia).  
 OK - Children of Y.  
-NO - Children of Z (tutta la gerarchia).  
+OK - Children of Z (tutta la gerarchia).  
 NO - Modificare tutti quelli che rispondono a N in modo che rispondano a P.  
 
 ### Materialized Paths
