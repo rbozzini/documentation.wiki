@@ -372,11 +372,117 @@ Esempio lookup:
 
 # Data Modeling Pattern
 
+## Attribute pattern
+
+Collection contenente documenti che presentano dati specifici che possono variare da documento a documento. Per riuscire ad avere Query performanti, è necessario raggruppare questi attributi in un array contenente coppie chiave-valore. Ad esempio il seguente documento:
+
+```
+{
+  "_id": ObjectId("5c5348f5be09bedd4f196f18"),
+  "title": "Cookies in the sky",
+  "artist": "Michelle Vinci",
+  "date_acquisition": ISODate("2017-12-25T00:00:00.000Z"),
+  "location": "Blue Room, 20A",
+  "on_display": false,
+  "in_house": false,
+  "events": [{
+    "moma": ISODate("2019-01-31T00:00:00.000Z"),
+    "louvres": ISODate("2020-01-01T00:00:00.000Z")
+  }]
+}
+```
+
+andrà modellato come segue:
+
+```
+{
+  "_id": ObjectId("5c5348f5be09bedd4f196f18"),
+  "title": "Cookies in the sky",
+  "artist": "Michelle Vinci",
+  "date_acquisition": ISODate("2017-12-25T00:00:00.000Z"),
+  "location": "Blue Room, 20A",
+  "on_display": false,
+  "in_house": false,
+  "events": [
+    {"k":"moma", "v":ISODate("2019-01-31T00:00:00.000Z")},
+    {"k":"louvres", "v":ISODate("2020-01-01T00:00:00.000Z")}
+  ]
+}
+```
+
+A questo punto si può definire un indice come segue:
+
+```
+db.items.createIndex({"events.k":1, "events.v":1})
+```
+
+E sarà possibile ricercare in modo efficiente:
+
+```
+db.items.find({"events":{"$elemMatch":{"k":"moma", "v":ISODate("2019-01-31T00:00:00.000Z")}}})
+```
+
+## Extended Reference Pattern
+
+Tipico approccio nelle One To Many reletionship. L'obiettivo è limitare il più possibile l'accesso più Collection (join). Per fare ciò riportiamo nella Collection del lato 'many' le info relative l'altra Collection maggiormente riferite (e che sono tendenzialmente informazioni statiche).
+
+Ad esempio abbiamo le due Collection:
+
+Orders:
+
+```
+{
+    order_id : ObjectId("5c5348f5be09bedd4f196f18"),
+    customer_id : ObjectId("5c5348f5be09bedd4f196f19")
+}
+```
+
+Customers
+
+```
+{
+    customer_id : ObjectId("5c5348f5be09bedd4f196f19"),
+    street : "...",
+    city : "...",
+    country : "...",
+    since : "...",
+    is_premium : "...",
+}
+```
+
+Può essere utile inserire le informazioni relative l'indirizzo di spedizione all'interno dell'ordine:
+
+```
+{
+    order_id : ObjectId("5c5348f5be09bedd4f196f18"),
+    customer_id : ObjectId("5c5348f5be09bedd4f196f19"),
+    shipping_address : {
+        street : "...",
+        city : "...",
+        country : "..."
+    }
+}
+```
+
+Il dato è duplicato, ma si tratta di un dato che cambia raramente e questa modellazione consente di evitare l'accesso alla Collection customers nelle fasi di lavorazione dell'ordine.
+
+## Subset Pattern
+
+Consente di evitare che i documenti crescano a dismisura creando problemi di memoria. Consiste nel suddividere i dati potenzialmente consistenti in un documento collegato in una Collection extra info. E' anche possibile mantenere nella Collection principale solo una parte delle informazioni (ad esempio le più importanti/recenti) e spostare il resto in unìaltra collettion.
+
+Ad esempio consideriamo la Collection Movies. Il campo complete_script può essere inserito in una Collection apposita movies_extra_info. Se il cast è corposo, manteniamo solo gli attori principali nel documenti in movies e spostiamo gli altri in una Collection cast.
+
+## Computed Pattern
+
+I documenti contengono al loro interno campi calcolati in fase di update rendendo così le letture più veloci.
+
+## Bucket Pattern
+
+Caso d'uso: big data, dati da sensori. Per evitare la presenza di troppi documenti o documenti troppo grandi, organizzo i documenti secondo un timing, ad esempio uno all'ora, o uno al giorno. Conterrà solo le rilevazioni del range temporale di riferimento.
+
 ## Tree Pattern
 
 Per descrivere una struttura gerarchica.
-
-
 
 ### Parent References
 
