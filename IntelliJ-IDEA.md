@@ -13,7 +13,7 @@
 | Shift + F12 | Shift + F12  | Chiude tutte le finestre/viste e lascia solo l'editor. Con _Escape_ invece lascia aperte tutte le viste ma sposta il focus sull'editor. |
 | Ctrl + Shift + T | Cmd + Shift + T | Naviga al relativo Unit Test|
 | Ctrl + U | Cmd + U | Jump up hierarchy |
-| Crlt +   | Cmd + | |
+| Alt+Shift+7 |  | You can quickly find all places where a particular class, method or variable is used in the whole project by positioning the caret at the symbol's name or at its usage in code and pressing Alt+Shift+7 |
 | Crlt +   | Cmd + | |
 | Crlt +   | Cmd + | |
 | Crlt +   | Cmd + | |
