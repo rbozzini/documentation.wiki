@@ -1,4 +1,5 @@
 - [Inizializzazione di un progetto Springboot](#inizializzazione-di-un-progetto-springboot)
+- [Spring data JPA repository interfaces](#spring-data-JPA-repository-interfaces)
   
   * [Personalizzare i comandi](#personalizzare-i-comandi)
   * [Alias utili](#alias-utili)
@@ -22,15 +23,14 @@ public interface TourRepository extends CrudRepository<Tour,Integer>
 L'interfaccia non ha necessità di essere implementata. Fornisce automaticamente (o magicamente?) i seguenti metodi:
 
 ```
-<S extends T> S save(S entity) → Saves a given entity.
-<S extends T> Iterable<S> saveAll(Iterable<S> entities) → Saves all given entities.
-Optional<T> findById(ID id) → Retrieves an entity by its id.
-boolean existsById(ID id) → Returns whether an entity with the given id exists.
-Iterable<T> findAll() → Returns all instances of the type.
-Iterable<T> findAllById(Iterable<ID> ids) → Returns all instances of the type with the given IDs.
-long count() → Returns the number of entities available.
-void deleteById(ID id) → Deletes the entity with the given id.
-void delete(T entity) → Deletes a given entity.
-void deleteAll(Iterable<? extends T> entities) → Deletes the given entities.
-void deleteAll() → Deletes all entities managed by the repository.
+<S extends T> S save(S entity)
+<S extends T> Iterable<S> saveAll(Iterable<S> entities)
+Optional<T> findById(ID id)
+boolean existsById(ID id)
+Iterable<T> findAll()
+long count()
+void deleteById(ID id)
+void delete(T entity)
+void deleteAll(Iterable<? extends T> entities)
+void deleteAll()
 ```
