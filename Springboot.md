@@ -1,16 +1,19 @@
 - [Inizializzazione di un progetto Springboot](#inizializzazione-di-un-progetto-springboot)
-- [Spring Data REST](#SpringDataREST)
+- [Expose RESTfull APIS with Spring Data REST](#Expose-RESTfull-APIS-with-Spring-Data-REST)
   * [Spring data JPA repository interfaces](#spring-data-JPA-repository-interfaces)
   * [Service](#service)
   * [Hypermedia-Driven RESTful](#Hypermedia-DrivenRESTful)
   * [Invoke RESTful APIs](#Invoke-RESTful-APIs)
   * [Paginazione e sort](#Paginazione-e-sort)
+- [Expose RESTfull APIS with Spring MVC](#Expose-RESTfull-APIS-with-Spring-MVC)
+  * [Declare a new RestController](#Declare-a-new-RestController)
+  * [Create RestController HTTP POST method](#Create RestController HTTP POST method)
 
 # Inizializzazione di un progetto Springboot
 
 https://start.spring.io
 
-# Spring Data REST
+# Expose RESTfull APIS with Spring Data REST
 
 ## Spring data JPA repository interfaces
 
@@ -321,3 +324,79 @@ quindi possiamo invocare l'API con packages invece di tourPackages:
 GET - http://localhost:8080/packages/CC
 ```
 
+# Expose RESTfull APIS with Spring MVC
+
+L'annotation @RestController permette di indicare una classe come servizio REST. Perché utilizzare Spring MVC?
+
+- Non si vuole utilizzare Spring Data (JPA, Mongo, ...)
+- Le API lanciano algoritmi e non si limitano ad accedere ad un'entity
+- Quando si voglia nascondere il data model
+- Se abbiamo bisogno di uno strato di business service.
+
+
+## Declare a new RestController
+
+Vediamo un esempio. L'entity `TourRating` ha tre attributi: `TourRatingPk` (EmbeddedId), `score` e ``comment``.
+
+L'interfaccia `TourRatingRepository` non è esposta all'esterno e ha tre metodi di ricerca:
+
+```java
+@RepositoryRestResource(exported = false)
+public interface TourRatingRepository extends CrudRepository<TourRating, TourRatingPk> {
+
+    List<TourRating> findByPkTourId(Integer tourId);
+    Page<TourRating> findByPkTourId(Integer tourId, Pageable pageable);
+    TourRating findByPkTourIdAndPkCustomerId(Integer tourId, Integer customerId);
+}
+```
+
+E' necessario fornire anche una classe controller:
+
+```java
+@RestController
+@RequestMapping(path = "/tours/{tourId}/ratings")
+public class TourRatingController
+```
+
+La RequestMapping mostra come il servizio viene mappato. Il controller ha bisogno dell'injection di TourRatingRepository e TourRepository tourRepository:
+
+```java
+    TourRatingRepository tourRatingRepository;
+    TourRepository tourRepository;
+
+    @Autowired
+    public TourRatingController(TourRatingRepository tourRatingRepository, TourRepository tourRepository) {
+        this.tourRatingRepository = tourRatingRepository;
+        this.tourRepository = tourRepository;
+    }
+```
+
+## Create RestController HTTP POST method
+
+Abbiamo visto che TourRating ha come ID una istanza di `TourRatingPk`, che contiene un costomerId. Definiamo una classe RatingDto:
+
+```java
+public class RatingDto {
+
+    @Min(0)
+    @Max(5)
+    private Integer score;
+
+    @Size(max = 255)
+    private String comment;
+
+    @NotNull
+    private Integer customerId;
+```
+
+Definiamo adesso un metodo del controller:
+
+```java
+    @RequestMapping(method = RequestMethod.POST)
+    @ResponseStatus(HttpStatus.CREATED)
+    public void createTourRating(@PathVariable(value = "tourId") int tourId, @RequestBody @Validated RatingDto ratingDto) {
+        Tour tour = verifyTour(tourId);
+        tourRatingRepository.save(new TourRating( new TourRatingPk(tour, ratingDto.getCustomerId()),
+                ratingDto.getScore(), ratingDto.getComment()));
+    }
+```
