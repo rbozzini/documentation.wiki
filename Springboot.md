@@ -7,7 +7,9 @@
   * [Paginazione e sort](#Paginazione-e-sort)
 - [Expose RESTfull APIS with Spring MVC](#Expose-RESTfull-APIS-with-Spring-MVC)
   * [Declare a new RestController](#Declare-a-new-RestController)
-  * [Create RestController HTTP POST method](#Create RestController HTTP POST method)
+  * [Create RestController HTTP POST method](#Create-RestController-HTTP-POST-method)
+  * [Create RestController HTTP GET method](#Create RestController HTTP GET method)
+  * [Create RestController HTTP PUT, PATCH, DELETE methods](#Create-RestController-HTTP-PUT,-PATCH,-DELETE-methods)
 
 # Inizializzazione di un progetto Springboot
 
@@ -373,6 +375,8 @@ La RequestMapping mostra come il servizio viene mappato. Il controller ha bisogn
 
 ## Create RestController HTTP POST method
 
+Creiamo la request POST /tours/1/ratings che crea una nuova istanza di TourRating e la persiste nel db.
+
 Abbiamo visto che TourRating ha come ID una istanza di `TourRatingPk`, che contiene un costomerId. Definiamo una classe RatingDto:
 
 ```java
@@ -400,3 +404,116 @@ Definiamo adesso un metodo del controller:
                 ratingDto.getScore(), ratingDto.getComment()));
     }
 ```
+
+Si tratta di una `POST` che riceve in ingresso il parametro `tourId`, e un body che contiene i dati necessari per costruire una istanza validata di `RatingDto`.
+
+Il metodo `verifyTour` verifica se il tour con id tourId esiste. Se non esiste, solleva una eccezione che viene intercettata dal metodo `return400` che invia un HttpStatus 400:
+
+```java
+    private Tour verifyTour(int tourId) throws NoSuchElementException {
+        Tour tour = tourRepository.findOne(tourId);
+        if (tour == null) {
+            throw new NoSuchElementException("Tour does not exist " + tourId);
+        }
+        return tour;
+    }
+
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    @ExceptionHandler(NoSuchElementException.class)
+    public String return400(NoSuchElementException ex) {
+        return ex.getMessage();
+
+    }
+```
+
+La POST sarà quindi:
+
+`PUT - localhost:8080/tours/1/ratings`
+
+Body:
+
+```json
+{
+  "score": 5,
+  "comment": "I thought it was great",
+  "customerId": 1
+}
+```
+
+## Create RestController HTTP GET method
+
+Creiamo la request `GET /tours/1/ratings` che chiede tutti i commenti del Tour che ha tourId=1. E una GET che richiede Lamezia delle votazioni `GET /tours/1/ratings/average`:
+
+```java
+    @RequestMapping(method = RequestMethod.GET)
+    public List<RatingDto> getAllRatingsForTour(@PathVariable(value = "tourId") int tourId) {
+        Tour tour = verifyTour(tourId);
+        Page<TourRating> tourRatingPage = tourRatingRepository.findByPkTourId(tour.getId(), pageable);
+        return tourRatingPage.getContent().stream().map(tourRating -> toDto(tourRating)).collect(Collectors.toList());
+    }
+
+    @RequestMapping(method = RequestMethod.GET, path = "/average")
+    public AbstractMap.SimpleEntry<String, Double> getAverage(@PathVariable(value = "tourId") int tourId) {
+        Tour tour = verifyTour(tourId);
+        List<TourRating> ratings = tourRatingRepository.findByPkTourId(tourId);
+        OptionalDouble average = ratings.stream().mapToInt(TourRating::getScore).average();
+        double result = average.isPresent() ? average.getAsDouble():null;
+        return new AbstractMap.SimpleEntry<String, Double>("average", result);
+    }
+```
+
+`path = "/average"` indica il mapping della richiesta.
+
+## Create RestController HTTP PUT, PATCH, DELETE methods
+
+PUT > update all non-key attributes
+PATCH > update one or more non-key attributes
+
+```java
+
+    // PUT
+    @RequestMapping(method = RequestMethod.PUT)
+    public RatingDto updateWithPut(@PathVariable(value = "tourId") int tourId, @RequestBody @Validated RatingDto ratingDto) {
+        TourRating rating = verifyTourRating(tourId, ratingDto.getCustomerId());
+        rating.setScore(ratingDto.getScore());
+        rating.setComment(ratingDto.getComment());
+        return toDto(tourRatingRepository.save(rating));
+    }
+    
+    // PATCH
+    @RequestMapping(method = RequestMethod.PATCH)
+    public RatingDto updateWithPatch(@PathVariable(value = "tourId") int tourId, @RequestBody @Validated RatingDto ratingDto) {
+        TourRating rating = verifyTourRating(tourId, ratingDto.getCustomerId());
+        if (ratingDto.getScore() != null) {
+            rating.setScore(ratingDto.getScore());
+        }
+        if (ratingDto.getComment() != null) {
+            rating.setComment(ratingDto.getComment());
+        }
+        return toDto(tourRatingRepository.save(rating));
+    }
+
+    // DELETE
+    @RequestMapping(method = RequestMethod.DELETE, path = "/{customerId}")
+    public void delete(@PathVariable(value = "tourId") int tourId, @PathVariable(value = "customerId") int customerId) {
+        TourRating rating = verifyTourRating(tourId, customerId);
+        tourRatingRepository.delete(rating);
+    }
+
+```
+
+## Paging and sorting DTOs
+
+Modifichiamo il metodo getAllRatingsForTour in modo che renda un risultato patinato:
+
+```java
+    @RequestMapping(method = RequestMethod.GET)
+    public Page<RatingDto> getAllRatingsForTour(@PathVariable(value = "tourId") int tourId, Pageable pageable) {
+        Tour tour = verifyTour(tourId);
+        Page<TourRating> tourRatingPage = tourRatingRepository.findByPkTourId(tour.getId(), pageable);
+        List<RatingDto> ratingDtoList = tourRatingPage.getContent().stream().map(tourRating -> toDto(tourRating)).collect(Collectors.toList());
+        return new PageImpl<RatingDto>(ratingDtoList, pageable, tourRatingPage.getTotalPages());
+    }
+```
+
+ 
