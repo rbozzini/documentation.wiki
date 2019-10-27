@@ -75,4 +75,12 @@ public class TourPackageService {
 }
 ```
 
+Inject del servizio nella applicazione:
 
+```java
+@SpringBootApplication
+public class ExplorecaliApplication implements CommandLineRunner {
+
+	@Autowired
+	private TourPackageService tourPackageService;
+```
