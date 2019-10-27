@@ -8,7 +8,9 @@
 
 https://start.spring.io
 
-# Spring data JPA repository interfaces
+# Spring Data REST
+
+## Spring data JPA repository interfaces
 
 ```
 public interface MyEntityRepository extends CrudRepository<MyEntity,MyIdType>
@@ -44,3 +46,33 @@ public interface TourPackageRepository extends CrudRepository<TourPackage, Strin
 ```
 
 Non è necessario implementare il metodo. 
+
+## Service
+
+```java
+@Service
+public class TourPackageService {
+    private TourPackageRepository tourPackageRepository;
+
+    @Autowired
+    public TourPackageService(TourPackageRepository tourPackageRepository) {
+        this.tourPackageRepository = tourPackageRepository;
+    }
+
+    public TourPackage createTourPackage(String code, String name) {
+        if (tourPackageRepository.findOne(code) == null) {
+            return tourPackageRepository.save(new TourPackage(code, name));
+        } else {
+            return null;
+        }
+    }
+    public Iterable<TourPackage> lookup(){
+        return tourPackageRepository.findAll();
+    }
+    public long total() {
+        return tourPackageRepository.count();
+    }
+}
+```
+
+
