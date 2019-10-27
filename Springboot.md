@@ -8,8 +8,10 @@
 - [Expose RESTfull APIS with Spring MVC](#Expose-RESTfull-APIS-with-Spring-MVC)
   * [Declare a new RestController](#Declare-a-new-RestController)
   * [Create RestController HTTP POST method](#Create-RestController-HTTP-POST-method)
-  * [Create RestController HTTP GET method](#Create RestController HTTP GET method)
+  * [Create RestController HTTP GET method](#Create-RestController-HTTP-GET-method)
   * [Create RestController HTTP PUT, PATCH, DELETE methods](#Create-RestController-HTTP-PUT,-PATCH,-DELETE-methods)
+  * [Paging and sorting DTOs](#Paging-and-sorting-DTOs)
+- [Next steps](#Next-steps)
 
 # Inizializzazione di un progetto Springboot
 
@@ -515,5 +517,12 @@ Modifichiamo il metodo getAllRatingsForTour in modo che renda un risultato patin
         return new PageImpl<RatingDto>(ratingDtoList, pageable, tourRatingPage.getTotalPages());
     }
 ```
+
+# Next steps
+
+Corsi:
+
+[https://www.linkedin.com/learning/spring-spring-data-2/welcome?u=2170953](Spring: Spring Data 2)
+[https://www.linkedin.com/learning/extending-securing-and-dockerizing-spring-boot-microservices/elevate-a-microservice?u=2170953](Extending, Securing, and Dockerizing Spring Boot Microservices)
 
  
