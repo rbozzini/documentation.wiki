@@ -522,7 +522,9 @@ Modifichiamo il metodo getAllRatingsForTour in modo che renda un risultato patin
 
 Corsi:
 
-[https://www.linkedin.com/learning/spring-spring-data-2/welcome?u=2170953](Spring: Spring Data 2)
-[https://www.linkedin.com/learning/extending-securing-and-dockerizing-spring-boot-microservices/elevate-a-microservice?u=2170953](Extending, Securing, and Dockerizing Spring Boot Microservices)
+
+
+[Spring: Spring Data 2](https://www.linkedin.com/learning/spring-spring-data-2/welcome?u=2170953)
+[Extending, Securing, and Dockerizing Spring Boot Microservices](https://www.linkedin.com/learning/extending-securing-and-dockerizing-spring-boot-microservices/elevate-a-microservice?u=2170953)
 
  
