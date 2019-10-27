@@ -1,8 +1,10 @@
 - [Inizializzazione di un progetto Springboot](#inizializzazione-di-un-progetto-springboot)
-- [Spring data JPA repository interfaces](#spring-data-JPA-repository-interfaces)
-  
-  * [Personalizzare i comandi](#personalizzare-i-comandi)
-  * [Alias utili](#alias-utili)
+- [Spring Data REST](#SpringDataREST)
+  * [Spring data JPA repository interfaces](#spring-data-JPA-repository-interfaces)
+  * [Service](#service)
+  * [Hypermedia-Driven RESTful](#Hypermedia-DrivenRESTful)
+  * [Invoke RESTful APIs](#Invoke-RESTful-APIs)
+  * [Paginazione e sort](#Paginazione-e-sort)
 
 # Inizializzazione di un progetto Springboot
 
@@ -110,5 +112,212 @@ Rende l'elenco dei TourPackage:
           }
         }
       },
-...
+      ...
+    ]
+  }
+}
 ```
+
+`GET - localhost:8080/tourPackages/BC`
+
+dove `BC` è l'id dell'entity `TourPackage` (attributo `code`) rende la singola entity:
+
+```json
+{
+  "name": "Backpack Cal",
+  "_links": {
+    "self": {
+      "href": "http://localhost:8080/tourPackages/BC"
+    },
+    "tourPackage": {
+      "href": "http://localhost:8080/tourPackages/BC"
+    }
+  }
+}
+```
+
+`POST - localhost:8080/tourPackages`
+
+Body:
+```json
+{
+  "code":"ZC",
+  "name": "Zany Cali"
+}
+```
+
+Inserisce una nuova istanza di TourPackage eseguendo la persistenza sul db.
+
+Rename di Zany Cali in California Zoos:
+
+`PUT - localhost:8080/tourPackages/ZC`
+
+Body:
+
+```json
+{
+  "name": "California Zoos"
+}
+```
+
+Cancellazione:
+
+`DELETE - localhost:8080/tourPackages/ZC`
+
+## Search resource
+
+`GET - localhost:8080/tourPackages/search`
+
+Mostra la lista dei metodi creati nell'interfaccia TourPackagesRepository:
+
+```json
+{
+  "_links": {
+    "findByName": {
+      "href": "http://localhost:8080/tourPackages/search/findByName"
+    },
+    "self": {
+      "href": "http://localhost:8080/tourPackages/search"
+    }
+  }
+}
+```
+
+Lanciando  `GET - localhost:8080/tourPackages/findByName` otteniamo un errore perché findByName richiede un parametro name, ma affinché l'API sia in grado di rilevarlo dobbiamo aggiungere una annotation:
+
+```java
+public interface TourPackageRepository extends CrudRepository<TourPackage, String> {
+    TourPackage findByName(@Param("name") String name);
+}
+```
+
+A questo punto invocando nuovamente search:
+
+```json
+`GET - localhost:8080/tourPackages/search`
+{
+  "_links": {
+    "findByName": {
+      "href": "http://localhost:8080/tourPackages/search/findByName{?name}",
+      "templated": true
+    },
+    "self": {
+      "href": "http://localhost:8080/tourPackages/search"
+    }
+  }
+}
+```
+
+`GET - localhost:8080/tourPackages/search/findByName?name=Backpack%20Cal`
+
+```json
+{
+  "name": "Backpack Cal",
+  "_links": {
+    "self": {
+      "href": "http://localhost:8080/tourPackages/BC"
+    },
+    "tourPackage": {
+      "href": "http://localhost:8080/tourPackages/BC"
+    }
+  }
+}
+```
+
+## Paginazione e sort
+
+Per gestire la paginazione è necessario: 
+
+- che le interfacce repository estendano `PagingAndSortingRepository` invece di CrudRepository
+- che renda un oggetto `Page<T>` (invece di una lista) 
+- che accetti un parametro `Pageable`
+
+```java
+public interface TourRepository extends PagingAndSortingRepository<Tour,Integer> {
+
+    Page<Tour> findByTourPackageCode(@Param("code") String code, Pageable pageable);
+```
+
+La chiamata REST accetta i seguenti parametri:
+
+- ?size=x (default = 20)
+- ?page=y (default = 0)
+- ?sort=title,asc (default=entity ID,asc)
+
+Ad esempio la chiamata 
+
+`GET - http://localhost:8080/tours/?size=3&page=1&sort=title,asc`
+
+Renderà 3 item della seconda pagina, ordinati per title, e i link per la navigazione:
+
+```json
+  "_links": {
+    "first": {
+      "href": "http://localhost:8080/tours?page=0&size=3&sort=title,asc"
+    },
+    "prev": {
+      "href": "http://localhost:8080/tours?page=0&size=3&sort=title,asc"
+    },
+    "self": {
+      "href": "http://localhost:8080/tours"
+    },
+    "next": {
+      "href": "http://localhost:8080/tours?page=2&size=3&sort=title,asc"
+    },
+    "last": {
+      "href": "http://localhost:8080/tours?page=9&size=3&sort=title,asc"
+    },
+    "profile": {
+      "href": "http://localhost:8080/profile/tours"
+    },
+    "search": {
+      "href": "http://localhost:8080/tours/search"
+    }
+  },
+  "page": {
+    "size": 3,
+    "totalElements": 30,
+    "totalPages": 10,
+    "number": 1
+  }
+```
+
+## Control API exposure
+
+### Impedire l'accesso alle API
+
+A livello di **classe** > `@RepositoryRestResource(exported=false)`
+A livello di **metodo** > `@RestResource(exported=false)`
+
+Ad esempio vogliamo impedire la cancellazione:
+
+```java
+//Not exposed by Spring Data REST
+@Override
+@RestResource(exported = false)
+void delete(TourPackage tourPackage);
+```
+
+Proviamo a cancellare:
+
+```json
+DELETE - http://localhost:8080/packages/CC
+```
+
+otteniamo `405 Method Not Allowed`.
+
+### Override del nome dell'API
+
+```java
+@RepositoryRestResource(collectionResourceRel = "packages", path = "packages")
+public interface TourPackageRepository extends CrudRepository<TourPackage, String> {
+   ...
+}
+```
+
+quindi possiamo invocare l'API con packages invece di tourPackages:
+
+```json
+GET - http://localhost:8080/packages/CC
+```
+
