@@ -22,7 +22,7 @@ public interface TourRepository extends CrudRepository<Tour,Integer>
 
 L'interfaccia non ha necessità di essere implementata. Fornisce automaticamente (o magicamente?) i seguenti metodi:
 
-```
+```java
 <S extends T> S save(S entity)
 <S extends T> Iterable<S> saveAll(Iterable<S> entities)
 Optional<T> findById(ID id)
@@ -34,3 +34,13 @@ void delete(T entity)
 void deleteAll(Iterable<? extends T> entities)
 void deleteAll()
 ```
+
+E' poi possibile esporre interfacce per query personalizzate:
+
+```java
+public interface TourPackageRepository extends CrudRepository<TourPackage, String> {
+    TourPackage findByName(String name);
+}
+```
+
+Non è necessario implementare il metodo. 
