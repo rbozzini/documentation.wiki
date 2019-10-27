@@ -21,6 +21,10 @@ Apertura shell mongo client:
     cd <mongo-root>/bin
     ./mongo
 
+Nota: macOS Catalina non consente di utilizzare la cartella /data/db. Ho spostato la cartella nella home. Per avviare il server:
+
+    mongod  --dbpath /Users/rossellabozzini/data/db
+
 # Ricerche con la mongo shell
 
 ## Ricerche array
