@@ -84,3 +84,31 @@ public class ExplorecaliApplication implements CommandLineRunner {
 	@Autowired
 	private TourPackageService tourPackageService;
 ```
+
+## Hypermedia-Driven RESTful
+
+[Guida](https://spring.io/guides/gs/rest-hateoas/)
+
+## Invoke RESTful APIs
+
+`GET - localhost:8080/tourPackages`
+
+Rende l'elenco dei TourPackage:
+
+```json
+{
+  "_embedded": {
+    "tourPackages": [
+      {
+        "name": "Backpack Cal",
+        "_links": {
+          "self": {
+            "href": "http://localhost:8080/tourPackages/BC"
+          },
+          "tourPackage": {
+            "href": "http://localhost:8080/tourPackages/BC"
+          }
+        }
+      },
+...
+```
