@@ -2,6 +2,7 @@
 
 - [Understanding Microservices: From Idea To Starting Line](https://medium.com/free-code-camp/microservices-from-idea-to-starting-line-ae5317a6ff02)
 - [Monolithic vs. Microservices Architecture](https://articles.microservices.com/monolithic-vs-microservices-architecture-5c4848858f59)
+- [Design Driven Development](https://blog.prototypr.io/design-driven-development-36a30dd8088c)
 
 # Architettura monolitica
 
