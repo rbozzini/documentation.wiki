@@ -1,7 +1,7 @@
 # Link sui Microservices
 
-[Understanding Microservices: From Idea To Starting Line](https://medium.com/free-code-camp/microservices-from-idea-to-starting-line-ae5317a6ff02)
-[Monolithic vs. Microservices Architecture](https://articles.microservices.com/monolithic-vs-microservices-architecture-5c4848858f59)
+- [Understanding Microservices: From Idea To Starting Line](https://medium.com/free-code-camp/microservices-from-idea-to-starting-line-ae5317a6ff02)
+- [Monolithic vs. Microservices Architecture](https://articles.microservices.com/monolithic-vs-microservices-architecture-5c4848858f59)
 
 # Architettura monolitica
 
@@ -30,6 +30,21 @@ L'idea alla base è suddividere l'applicazione in tante sottoparti, dette micros
 **Ogni microservizio gestisce un proprio database**. Questo può comportare la duplicazione di alcuni dati. D'altra parte questo gestione della persistenza comporta che ogni microservizio può utilizzare il tipo di database più adatto alle esigenze del servizio stesso (_polyglot persistence architecture_).
 
 **API Gateway** - strato che coordina l'accesso alle API dell'insieme dei microservizi. Provvede a bilanciamento, caching, controllo dell'accesso e monitoraggio.
+
+## Vantaggi di una architettura a microservizi
+
+- La complessità è suddivisa in piccole applicazioni più veloci da deplorare e più semplici da comprendere e mantenere.
+- Ogni servizio può essere in carico ad un team che lo sviluppa ed è completamente focalizzato su quel servizio.
+- Più semplice adottare nuove tecnologie.
+- Ogni microservizio può essere deplorato in modo autonomo rendendo così possibile la continuous deployment.
+
+## Svantaggi di una architettura a microservizi
+
+- Necessario gestire un sistema distribuito: implementare uno strato di comunicazione ed interconnessione e gestire il fallimento di un modulo.
+- La distribuzione del database può essere critica qualora una operazione comporti modifiche in differenti servizi e queste modifiche devono avvenire in transazione.
+- Test più complesso perché è necessario per testare un microservizio che siano disponibili anche tutti i servizi che a questo sono interconnessi.
+- Modifiche che comportano interventi in diversi servizi sono più critiche perché comportano una attenta analisi e coordinazione.
+- Il deploy è più complesso: ogni microservizio deve essere configurato, deplorato e monitorato.
 
 
 
