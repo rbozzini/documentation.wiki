@@ -8,4 +8,4 @@ Welcome to my documentation!
   * [Linux shell](https://github.com/rbozzini/documentation/wiki/Linux-shell)
 - Appunti corsi
   * [Creating Your First RESTful Spring Boot Microservice with JPA](https://github.com/rbozzini/documentation/wiki/Creating-Your-First-RESTful-Spring-Boot-Microservice-with-JPA) (LinkedIN learning)
-  * [IN PROGRESS] [Mastering Microservices with Java](https://github.com/rbozzini/documentation/wiki/Mastering-Microservices-with-Java) (LinkedIN learning)
+  * [Mastering Microservices with Java](https://github.com/rbozzini/documentation/wiki/Mastering-Microservices-with-Java) (LinkedIN learning)
