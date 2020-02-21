@@ -62,7 +62,7 @@ X-GitHub-Request-Id: FB9E:3AA51:3050E40:399C68C:5E48248F
 
 Don't create your own response code!
 
-## Six Constraint
+## Six Constraints
 
 1. **Client-Server architecture**: RESTApi are designed for a client-server architecture
 1. **Stateless architecture**: each and every request should be self-contained
@@ -74,3 +74,65 @@ Don't create your own response code!
     - Next you need to be to manipulate or interact with those resources through those representations, through those URLs.
     - *Self-descriptive messages*. We've already seen this a little bit with caching but this is important because by making the messages standalone with their own processing and caching information, we can create and use different types of messages very simply.
     - *Hypermedia As The Engine Of Application State*. HATEOAS: *Clients make state transitions only through actions that are dynamically identified within hypermedia by the server. Except for simple fixed entry points to the application, a client does not assume that any particular actions will be available for any particular resources beyond those described in the representations previously received from the server* (Wikipedia)
+
+## Authentication and authorization
+
+Authentication (AuthN) > who you are
+Authorization (AuthZ) > what you can do
+
+OAuth 2.0 > standard.
+
+## Versioning
+
+In header is proper, but difficult. In URL is easier.
+
+## Media type
+
+Best is Hypertext Application Language (HAL). [Example](http://stateless.co/hal_specification.html):
+
+Application/hal+json
+
+```
+{
+    "_links": {
+        "self": { "href": "/orders" },
+        "curies": [{ "name": "ea", "href": "http://example.com/docs/rels/{rel}", "templated": true }],
+        "next": { "href": "/orders?page=2" },
+        "ea:find": {
+            "href": "/orders{?id}",
+            "templated": true
+        },
+        "ea:admin": [{
+            "href": "/admins/2",
+            "title": "Fred"
+        }, {
+            "href": "/admins/5",
+            "title": "Kate"
+        }]
+    },
+    "currentlyProcessing": 14,
+    "shippedToday": 20,
+    "_embedded": {
+        "ea:order": [{
+            "_links": {
+                "self": { "href": "/orders/123" },
+                "ea:basket": { "href": "/baskets/98712" },
+                "ea:customer": { "href": "/customers/7809" }
+            },
+            "total": 30.00,
+            "currency": "USD",
+            "status": "shipped"
+        }, {
+            "_links": {
+                "self": { "href": "/orders/124" },
+                "ea:basket": { "href": "/baskets/97213" },
+                "ea:customer": { "href": "/customers/12369" }
+            },
+            "total": 20.00,
+            "currency": "USD",
+            "status": "processing"
+        }]
+    }
+}
+```
+
