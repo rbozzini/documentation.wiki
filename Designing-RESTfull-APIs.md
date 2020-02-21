@@ -61,3 +61,16 @@ X-GitHub-Request-Id: FB9E:3AA51:3050E40:399C68C:5E48248F
 | **5XX** | server error |
 
 Don't create your own response code!
+
+## Six Constraint
+
+1. **Client-Server architecture**: RESTApi are designed for a client-server architecture
+1. **Stateless architecture**: each and every request should be self-contained
+1. **Cacheable**: GET, PUT and DELETE should be idempotent, this is cachable. PUSH is not idempotent, so no catchable.
+1. **Layered systems**: This architecture gives us the ability to add things like logging, access control, and caching to the system without architecting them in on day one. Basically layers give us flexibility to improve and evolve our system as our requirements and our architecture changes.
+1. **Code on demand**: The concept is that when a client requests a resource, it also receives the code to act upon it. 
+1. **Uniform interfaces**: 
+    - *Identification of resources*: Each resource should be uniquely addressable by a particular URL.
+    - Next you need to be to manipulate or interact with those resources through those representations, through those URLs.
+    - *Self-descriptive messages*. We've already seen this a little bit with caching but this is important because by making the messages standalone with their own processing and caching information, we can create and use different types of messages very simply.
+    - *Hypermedia As The Engine Of Application State*. HATEOAS: *Clients make state transitions only through actions that are dynamically identified within hypermedia by the server. Except for simple fixed entry points to the application, a client does not assume that any particular actions will be available for any particular resources beyond those described in the representations previously received from the server* (Wikipedia)
