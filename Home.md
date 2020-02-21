@@ -12,3 +12,4 @@ Welcome to my documentation!
 - Appunti corsi
   * [Creating Your First RESTful Spring Boot Microservice with JPA](https://github.com/rbozzini/documentation/wiki/Creating-Your-First-RESTful-Spring-Boot-Microservice-with-JPA) (LinkedIN learning)
   * [Mastering Microservices with Java](https://github.com/rbozzini/documentation/wiki/Mastering-Microservices-with-Java) (LinkedIN learning)
+  * [Designing RESTfull APIs](https://github.com/rbozzini/documentation/wiki/Designing-RESTfull-APIs)
