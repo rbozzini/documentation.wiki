@@ -29,3 +29,5 @@ Alias comodi:
 alias startubuntu='/Users/rossellabozzini/Corsi/UdemyElasticsearch/start-ubuntu-server.sh'
 alias stopubuntu='vboxmanage controlvm "Ubuntu Server" poweroff'
 ```
+
+[Istruzioni](https://sundog-education.com/elasticsearch/) per installare Elasticsearch e Kibana in Ubuntu Server.
