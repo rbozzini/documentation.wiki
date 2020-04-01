@@ -12,5 +12,5 @@ Welcome to my documentation!
 - Appunti corsi
   * [Creating Your First RESTful Spring Boot Microservice with JPA](https://github.com/rbozzini/documentation/wiki/Creating-Your-First-RESTful-Spring-Boot-Microservice-with-JPA) (LinkedIN learning)
   * [Mastering Microservices with Java](https://github.com/rbozzini/documentation/wiki/Mastering-Microservices-with-Java) (LinkedIN learning)
-  * [Elasticsearch 7 and the Elastic Stack - In Depth & Hands On!](https://github.com/rbozzini/documentation/wiki/Elasticsearch-7-and-the-Elastic-Stack---In-Depth-&-Hands-On!)
+  * [Elasticsearch 7 and the Elastic Stack - In Depth & Hands On!] (Udemy)(https://github.com/rbozzini/documentation/wiki/Elasticsearch-7-and-the-Elastic-Stack---In-Depth-&-Hands-On!)
   * [Designing RESTfull APIs](https://github.com/rbozzini/documentation/wiki/Designing-RESTfull-APIs) (LinkedIN learning)
