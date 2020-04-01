@@ -139,3 +139,32 @@ Response:
     "_primary_term":1
 }
 ```
+
+## Shards
+
+Documents are **hashed** to a particular **shard**. It can hash that to a particular shard I.D.. So we have some mathematical function that can very quickly figure out which shard owns the given document, and it can redirect you to the appropriate shard in your cluster very quickly.
+
+Each shard may be on a **different node in a cluster**.
+
+Every shard is a self contained Lucene index of its own.
+
+### Replica shards
+
+This is how elastic search maintains resiliency to failure.
+
+**Write** requests are routed to the primary shard, then replicated.  
+**Read** requests are routed to the primary or any replica.
+
+The number of primary shards cannot be changed later.
+
+```
+PUT /testindex
+{ 
+    "settings" : {
+        "number_of_shards" : 3,
+        "number_of_replicas" : 1
+    }
+}
+```
+
+In this example, we're saying we want **three primary shards** and **one replica** > total = 6 shards,  three primary shards and one replica of each of those primary shards.
