@@ -1,6 +1,8 @@
 * [Setup VB Ubuntu Server](Setup-VB-Ubuntu-Server)
 * [Installazione Elasticsearch e Kibana in VB Ubuntu Server](Installazione-Elasticsearch-e-Kibana-in-VB-Ubuntu-Server)
 * [Elasticsearch REST api examples](Elasticsearch-REST-api-examples)
+* [Shards](Shards)
+    * [Replica shards](Replica-shards)
 
 ## Setup VB Ubuntu Server
 
@@ -168,3 +170,5 @@ PUT /testindex
 ```
 
 In this example, we're saying we want **three primary shards** and **one replica** > total = 6 shards,  three primary shards and one replica of each of those primary shards.
+
+Example: an index configured with 5 primary shards anche 3 replicas has 20 shards in total: 5 + 3*5 = 20 
