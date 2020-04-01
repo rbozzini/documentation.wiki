@@ -1,3 +1,6 @@
+[Setup VB Ubuntu Server](Setup-VB-Ubuntu-Server)
+[Installazione Elasticsearch e Kibana in VB Ubuntu Server](Installazione-Elasticsearch-e-Kibana-in-VB-Ubuntu Server)
+
 ## Setup VB Ubuntu Server
 
 Download iso [Ubuntu Server](https://ubuntu.com/#download).
@@ -31,3 +34,9 @@ alias stopubuntu='vboxmanage controlvm "Ubuntu Server" poweroff'
 ```
 
 [Istruzioni](https://sundog-education.com/elasticsearch/) per installare Elasticsearch e Kibana in Ubuntu Server.
+
+## Installazione Elasticsearch e Kibana in VB Ubuntu Server
+
+[Istruzioni](https://sundog-education.com/elasticsearch/)
+
+Cartella di installazione di Elasticsearch: `/etc/elasticsearch`
