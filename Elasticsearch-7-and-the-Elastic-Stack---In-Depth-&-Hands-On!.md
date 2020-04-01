@@ -1,8 +1,8 @@
 * [Setup VB Ubuntu Server](Setup-VB-Ubuntu-Server)
 * [Installazione Elasticsearch e Kibana in VB Ubuntu Server](Installazione-Elasticsearch-e-Kibana-in-VB-Ubuntu-Server)
 * [Elasticsearch REST api examples](Elasticsearch-REST-api-examples)
-* [Shards](Shards)
-    * [Replica shards](Replica-shards)
+* [Shards](shards)
+    * [Replica shards](replica-shards)
 
 ## Setup VB Ubuntu Server
 
