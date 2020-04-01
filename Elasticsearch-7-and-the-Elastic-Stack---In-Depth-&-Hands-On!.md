@@ -1,5 +1,5 @@
 * [Setup VB Ubuntu Server](Setup-VB-Ubuntu-Server)
-* [Installazione Elasticsearch e Kibana in VB Ubuntu Server](Installazione-Elasticsearch-e-Kibana-in-VB-Ubuntu Server)
+* [Installazione Elasticsearch e Kibana in VB Ubuntu Server](Installazione-Elasticsearch-e-Kibana-in-VB-Ubuntu-Server)
 
 ## Setup VB Ubuntu Server
 
