@@ -38,3 +38,17 @@ alias stopubuntu='vboxmanage controlvm "Ubuntu Server" poweroff'
 [Istruzioni](https://sundog-education.com/elasticsearch/) per installare Elasticsearch e Kibana in Ubuntu Server.
 
 Cartella di installazione di Elasticsearch: `/etc/elasticsearch`
+
+Start Elasticsearch:
+
+```
+sudo /bin/systemctl daemon-reload
+sudo /bin/systemctl enable elasticsearch.service
+sudo /bin/systemctl start elasticsearch.service
+```
+
+Check if Elasticsearch is up and running:
+
+```
+curl -XGET 127.0.0.1:9200
+```
