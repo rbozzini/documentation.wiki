@@ -175,8 +175,61 @@ Example: an index configured with 5 primary shards anche 3 replicas has 20 shard
 
 ## Mapping
 
+Add mapping:
+
+```
+PUT host:port/<index>/movies -d'
+{ "mappings" : { "properties" : { "year" : {"type" : "date"}}}}'
+```
+
 Getting current mapping for an index:
 
 ```
 GET host:port/<index>/_mapping
+```
+
+## Search
+
+Query all:
+
+```
+GET host:port/<index>/_search?pretty
+```
+
+Response (1 document):
+
+```
+{
+  "took" : 84,
+  "timed_out" : false,
+  "_shards" : {
+    "total" : 1,
+    "successful" : 1,
+    "skipped" : 0,
+    "failed" : 0
+  },
+  "hits" : {
+    "total" : {
+      "value" : 1,
+      "relation" : "eq"
+    },
+    "max_score" : 1.0,
+    "hits" : [
+      {
+        "_index" : "movies",
+        "_type" : "movie",
+        "_id" : "109487",
+        "_score" : 1.0,
+        "_source" : {
+          "genre" : [
+            "IMAX",
+            "Sci-Fi"
+          ],
+          "title" : "Interstellar",
+          "year" : 2014
+        }
+      }
+    ]
+  }
+}
 ```
