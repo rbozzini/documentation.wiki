@@ -172,3 +172,11 @@ PUT /testindex
 In this example, we're saying we want **three primary shards** and **one replica** > total = 6 shards,  three primary shards and one replica of each of those primary shards.
 
 Example: an index configured with 5 primary shards anche 3 replicas has 20 shards in total: 5 + 3*5 = 20 
+
+## Mapping
+
+Getting current mapping for an index:
+
+```
+GET host:port/<index>/_mapping
+```
