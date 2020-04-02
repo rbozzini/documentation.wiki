@@ -287,3 +287,61 @@ POST host:port/<index>/_doc/<doc_id>/_update -d '
 ```
 DELETE host:port/<INDEX>/_doc/<ID>
 ```
+
+## Concurrency
+
+**Optimistic concurrency control**: if you have many web servers or many clients that are trying to talk to elasticsearch at once and trying to update the same document at the same time you can use these sequence numbers in order to ensure that you're not stomping on each other and retry on conflicts and using an explicit sequence number in your updates are ways to work around this issue.
+
+```
+"_seq_no" : 12,
+"_primary_term" : 2,
+```
+
+So the current revision of the Interstellar document is actually **sequence number** 12 and **primary term** 2. This is separate from the version number that we used for updates. So this is something new an elastic search 7 that gives you more finer control over concurrency.
+
+Now we want to update this document but restrict that update to this particular sequence number so that if someone else is trying to do the same thing that won't work to do that.
+
+```
+PUT host:port/<index>/_doc/<doc_id>?if_seq_no=12&if_primary_term=2 -d '
+{
+    "id":"109487",
+    "genre":["IMAX", "Sci-Fi"],
+    "title":"Interstellar foo",
+    "year":2014}' 
+}'
+```
+
+After update:
+
+```
+{
+  "_index" : "movies",
+  "_type" : "_doc",
+  "_id" : "109487",
+  "_version" : 11,
+  "_seq_no" : 13,
+  "_primary_term" : 2,
+  "found" : true,
+  "_source" : {
+    "id" : "109487",
+    "genre" : [
+      "IMAX",
+      "Sci-Fi"
+    ],
+    "title" : "Interstellar",
+    "year" : 2014
+  }
+}
+```
+
+**Retry on conflict parameter**:
+
+
+```
+POST host:port/<index>/_doc/<doc_id>?_update?retry_on_conflict=5 -d '
+{    "doc":
+        {
+            "title":"Interstellar"
+        }
+}'
+```
