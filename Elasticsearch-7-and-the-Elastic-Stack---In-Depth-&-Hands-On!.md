@@ -249,3 +249,35 @@ Bulk import:
 ```
 PUT host:port/_bulk?pretty --data-binary @movies.json
 ```
+
+## Update documents
+
+In elastic search, documents are immutable, you can't actually change a document once it's been written.
+
+Elastic search automatically maintains an `_version` field on every document that you put into it. So what you can do to update a document is to create a **new copy of that document with an incremented _version number**. All that matters is that the **unique id for the document and its version together are unique**, so you can have multiple versions of a given document and **elsatic search will automatically use the most recent version** that you've created.
+
+So when you do an update request on elastic search, what really happens is a new document, an entirely new document, gets created with an incremented_version number, and then the old document gets marked for deletion. Elastic search will do a cleanup pass later on, whenever it feels the need to do so, and at that point the old version will go away.
+
+Update whole document:
+
+```
+PUT host:port/<index>/_doc/<doc_id>?pretty -d '
+{
+    "id":"109487",
+    "genre":["IMAX", "Sci-Fi"],
+    "title":"Interstellar",
+    "year":2014}' 
+}'
+```
+
+Update single field:
+
+```
+POST host:port/<index>/_doc/<doc_id>/_update -d '
+{
+    "doc":
+        {
+            "title":"Interstellar"
+        }
+}' 
+```
