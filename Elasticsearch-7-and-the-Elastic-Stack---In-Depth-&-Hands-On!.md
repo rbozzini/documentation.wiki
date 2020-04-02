@@ -233,3 +233,19 @@ Response (1 document):
   }
 }
 ```
+
+## Json Bulk import
+
+Json format for each document (two separate lines):
+
+```
+{ "create" : { "_index" : "movies", "_id" : "135569" } }
+{ "id": "135569", "title" : "Star Trek Beyond", "year":2016 , "genre":["Action", "Adventure", "Sci-Fi"] }
+...
+```
+
+Bulk import:
+
+```
+PUT host:port/_bulk?pretty --data-binary @movies.json
+```
