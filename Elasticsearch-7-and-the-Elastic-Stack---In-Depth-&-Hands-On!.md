@@ -281,3 +281,7 @@ POST host:port/<index>/_doc/<doc_id>/_update -d '
         }
 }' 
 ```
+
+## Delete
+
+DELETE host:port/<INDEX>/_doc/<ID>
