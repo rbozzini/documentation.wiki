@@ -9,6 +9,7 @@
 * [Update documents](#Update-documents)
 * [Delete](#Delete)
 * [Concurrency](#Concurrency)
+* [Data modeling](#Data-modeling)
 
 ## Setup VB Ubuntu Server
 
@@ -379,3 +380,7 @@ POST host:port/<index>/_doc/<doc_id>?_update?retry_on_conflict=5 -d '
         }
 }'
 ```
+
+
+
+
