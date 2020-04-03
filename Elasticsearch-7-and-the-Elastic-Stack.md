@@ -181,17 +181,43 @@ Example: an index configured with 5 primary shards anche 3 replicas has 20 shard
 
 ## Mapping
 
-Add mapping:
+Create index:
 
 ```
-PUT host:port/<index>/movies -d'
-{ "mappings" : { "properties" : { "year" : {"type" : "date"}}}}'
+PUT host:port/<index>/movies
+Content-Type: application/json
+
+{
+    "mappings" : {
+        "properties" : {
+            "id" : {
+                "type" : "integer"
+            },
+             "year" : {
+                "type" : "date"
+            },
+            "genre" : {
+                "type" : "keyword"
+            },
+            "title" : {
+                "type" : "text",
+                "analyzer" : "english"
+            }
+        }
+    }
+}
 ```
 
 Getting current mapping for an index:
 
 ```
 GET host:port/<index>/_mapping
+```
+
+Delete entire index
+
+```
+DELETE http://127.0.0.1:9200/movies
 ```
 
 ## Search
