@@ -9,7 +9,7 @@
 * [Update documents](#Update-documents)
 * [Delete](#Delete)
 * [Concurrency](#Concurrency)
-* [Data modeling](#Data-modeling)
+* [Query Lite](#Query-Lite)
 
 ## Setup VB Ubuntu Server
 
@@ -381,6 +381,31 @@ POST host:port/<index>/_doc/<doc_id>?_update?retry_on_conflict=5 -d '
 }'
 ```
 
+## Search with Elasticsearch
 
+### Query Lite
+
+``````
+GET http://127.0.0.1:9200/movies/_search?q=title:star
+
+GET http://127.0.0.1:9200/movies/_search?q=+year>2010+title:trek
+```
+
+[URI search documentation](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-uri-request.html)
+
+### Filters
+
+If you have a binary operation, where the answer is basically yes or no, you want to use a filter instead of a query (returning data in terms of relevance ). Filters are much more efficient than queries. Not only are they faster, but the results can be cached by elastic search. So that if you do another query using the same filter they'll get back the results even faster.
+
+Types of filters:
+
+| Type | Descrption | Example |
+| --- | --- | --- |
+| `term` | filter by exact values | `{"term" : {"year" : 2014}}` |
+| `terms` | match if any in a list match | `{"terms" : {"genre" : ["Sci-Fi", "Adventure"]}}` |
+| `range` | find numbers or dates in a given range | `{"range" : {"year" : {"gte" : 2010}}` |
+| `exists` | find documents where a field exists | `{"exists" : {"field" : "tags"}}` |
+| `missing` | find documents where a field is missing | `{"missing" : {"field" : "tags"}}`|
+| `bool` | combine filters with Boolean logic (must, must not, should| |
 
 
