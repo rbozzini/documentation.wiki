@@ -385,7 +385,7 @@ POST host:port/<index>/_doc/<doc_id>?_update?retry_on_conflict=5 -d '
 
 ### Query Lite
 
-``````
+```
 GET http://127.0.0.1:9200/movies/_search?q=title:star
 
 GET http://127.0.0.1:9200/movies/_search?q=+year>2010+title:trek
