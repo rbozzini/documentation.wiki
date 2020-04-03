@@ -393,7 +393,7 @@ GET http://127.0.0.1:9200/movies/_search?q=+year>2010+title:trek
 
 [URI search documentation](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-uri-request.html)
 
-### Filters
+### Filters and queries
 
 If you have a binary operation, where the answer is basically yes or no, you want to use a filter instead of a query (returning data in terms of relevance ). Filters are much more efficient than queries. Not only are they faster, but the results can be cached by elastic search. So that if you do another query using the same filter they'll get back the results even faster.
 
@@ -406,6 +406,30 @@ Types of filters:
 | `range` | find numbers or dates in a given range | `{"range" : {"year" : {"gte" : 2010}}` |
 | `exists` | find documents where a field exists | `{"exists" : {"field" : "tags"}}` |
 | `missing` | find documents where a field is missing | `{"missing" : {"field" : "tags"}}`|
-| `bool` | combine filters with Boolean logic (must, must not, should| |
+| `bool` | combine filters with Boolean logic (must, must not, should) | |
 
+
+Types of queries:
+
+| Type | Descrption | Example |
+| --- | --- | --- |
+| `match_all` | returns all documents and is the default. Normally used with a filter. | `{"match_all" : {}}` |
+| `match` | search analyzed results such as full text search | `{"match" : {"title" : "star"}}` |
+| `multi_match` | run the same query on multiple fields | `{"multi_match" : {"query" : "star", "fields" : ["title", "synopsis"]}}` |
+| `bool` | works like a bool filter, but results are scored by relevance |  |
+
+Syntax queries are wrapped in a query block, filters are wrapped in a filter block, and you can combine filters inside queries, and queries inside a filter. Filters can combine to do more complex things:
+
+```
+GET host:port/movies/_search
+
+{
+    "query" : {
+        "bool" : {
+            "must" : {"term" : {"title" : "trek"}},
+            "filter" : {"range" : {"year" : {"gte" : 2010}}}
+        } 
+    }
+}
+```
 
