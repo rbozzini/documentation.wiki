@@ -181,7 +181,7 @@ Example: an index configured with 5 primary shards anche 3 replicas has 20 shard
 
 ## Mapping
 
-Create index:
+Create/modify mapping:
 
 ```
 PUT host:port/<index>/movies
@@ -207,6 +207,8 @@ Content-Type: application/json
     }
 }
 ```
+
+Then must reindex all data (i.e. bulk import).
 
 Getting current mapping for an index:
 
