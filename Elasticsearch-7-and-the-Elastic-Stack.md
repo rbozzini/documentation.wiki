@@ -433,3 +433,61 @@ GET host:port/movies/_search
 }
 ```
 
+Some examples:
+
+```
+{
+    "query" : {
+        "bool" : {
+            "must" : {"term" : {"title" : "trek"}},
+            "filter" : {"range" : {"year" : {"gte" : 2010}}}
+        } 
+    }
+}
+
+{
+    "query" : {
+        "bool" : {
+            "must" : {"match_phrase" : {"title" : "Star Trek"}},
+            "filter" : {"range" : {"year" : {"gte" : 1980}}}
+        }
+    }
+}
+
+```
+
+Parameter slop > max distance between words:
+
+```
+{
+    "query" : {
+        "match_phrase" : {
+            "title" : {
+                "query" : "star beyond",
+                "slop" : 1
+            }
+        } 
+    }
+}
+``` 
+
+## Pagination
+
+``` 
+GET http://127.0.0.1:9200/movies/_search?size=2&from=2&pretty
+``` 
+
+````
+GET http://127.0.0.1:9200/movies/_search
+Content-Type: application/json
+
+{
+    "from" : 2,
+    "size" : 2,
+    "query" : {
+        "match" : {
+            "genre" : "Sci-Fi"
+        } 
+    }
+}
+````
