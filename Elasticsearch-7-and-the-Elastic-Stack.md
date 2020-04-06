@@ -491,3 +491,42 @@ Content-Type: application/json
     }
 }
 ````
+
+## Sort
+
+``` 
+GET http://127.0.0.1:9200/movies/_search?sort=year&pretty
+``` 
+
+If you have a text field like the title in our movie dataset, those are going to be analyzed for full text search, so that you can do partial matches and get back fuzzy queries and things like that.
+
+You can't use that for sorting documents, because the inverted index just contains the individual terms of that title. We can do partial matching but the actual entire string as a whole is not being stored.
+
+
+So if you know that you need to do full text search on a field, but you also want to sort of the entirety 
+of that field as well. You can keep two copies of it:
+
+``` 
+{
+    "mappings" : {
+        "properties" : {
+            "title" : {
+                "type" : "text",
+                "fields" : {
+                    "raw" : {
+                        "type" = keyword
+                    }
+                }
+            }
+        }
+    }
+}
+``` 
+
+So it is analyzed for **full text search**, but we're also creating a field within that called **raw**, and that is being analyzed as a keyword. Which as you may recall is not analyzed, that just stores a straight up copy of the title in the raw field.
+
+So what we end up creating here is both the title field that can be used for full text search, and also a `title.raw` field that you can **use for sorting purposes** or any other purpose that may require an on analyzed field.
+
+``` 
+GET http://127.0.0.1:9200/movies/_search?sort=title.raw&pretty
+``` 
