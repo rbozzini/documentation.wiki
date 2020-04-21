@@ -88,3 +88,6 @@ Type “vagrant up”
 Without tools, just a plain install on your Linux / Mac / Windows machine:
 
 Download the package from https://jenkins.io/download/ and follow the instructions for your operating system
+
+## Build nodejs app with Docker
+
