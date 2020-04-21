@@ -107,4 +107,25 @@ RUN mkdir -p /tmp/download && \
 
 USER jenkins
 ```
+Eseguo la build di questa immagine docker:
+
+`docker build -t jenkins-docker .`
+
+> jenkins-docker è il nome che vogliamo dare a questa immagine.
+
+Run dell'immagine:
+
+```
+docker run -p 8080:8080 -p 50000:50000 -v /var/jenkins_home:/var/jenkins_home -v /var/run/docker.sock:/var/run/docker.sock --name jenkins -d jenkins-docker
+```
+
+`/var/run/docker.sock` > permette di esporre la socket per agganciarsi a docker internamente al nostro container docker.
+
+Per aprire una shell interna al container jenkins-docker:
+
+`docker exec -it jenkins bash`
+
+> Lanciando docker ps da dentro ho lo stesso risultato che vedo da fuori.
+
+Nel job jenkins ho configurato la sezione **Docker build and publish** in modo che pubblichi in Docker hub l'immagine della applicazione nodejs su [docker hub](). Vanno inserite le credenziali in *Registry credentials*.
 
