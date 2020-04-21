@@ -147,3 +147,7 @@ Posso verificare il funzionamento della mia app con un curl:
 `curl localhost:3000`
 
 O direttamente da browser.
+
+## Jenkins job DLS
+
+Rivedere la lezione 17 mettendo i file groovy in un mio repository, quindi modificare il job seed.
