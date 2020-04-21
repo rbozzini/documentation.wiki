@@ -121,6 +121,8 @@ docker run -p 8080:8080 -p 50000:50000 -v /var/jenkins_home:/var/jenkins_home -v
 
 `/var/run/docker.sock` > permette di esporre la socket per agganciarsi a docker internamente al nostro container docker.
 
+> In caso vi siano problemi di access denied sulla cartella sock lanciare `sudo chmod 666 /var/run/docker.sock` 
+
 Per aprire una shell interna al container jenkins-docker:
 
 `docker exec -it jenkins bash`
