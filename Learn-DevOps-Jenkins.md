@@ -127,5 +127,5 @@ Per aprire una shell interna al container jenkins-docker:
 
 > Lanciando docker ps da dentro ho lo stesso risultato che vedo da fuori.
 
-Nel job jenkins ho configurato la sezione **Docker build and publish** in modo che pubblichi in Docker hub l'immagine della applicazione nodejs su [docker hub](). Vanno inserite le credenziali in *Registry credentials*.
+Nel job jenkins ho configurato la sezione **Docker build and publish** in modo che pubblichi in Docker hub l'immagine della applicazione nodejs su [docker hub](https://hub.docker.com/repository/docker/bozzini/docker-nodejs-demo/tags?page=1). Vanno inserite le credenziali in *Registry credentials*. Il job pubblica quindi l'immagine in Docker hub. Da qui la possiamo scaricare e lanciare.
 
