@@ -129,3 +129,19 @@ Per aprire una shell interna al container jenkins-docker:
 
 Nel job jenkins ho configurato la sezione **Docker build and publish** in modo che pubblichi in Docker hub l'immagine della applicazione nodejs su [docker hub](https://hub.docker.com/repository/docker/bozzini/docker-nodejs-demo/tags?page=1). Vanno inserite le credenziali in *Registry credentials*. Il job pubblica quindi l'immagine in Docker hub. Da qui la possiamo scaricare e lanciare.
 
+Per scaricare e lanciare l'immagine dal Docker hub:
+
+```
+docker pull bozzini/docker-nodejs-demo
+
+docker run -p 3000:3000 -d --name my-nodejs-app bozzini/docker-nodejs-demo
+```
+
+- `my-nodejs-app` > nome del container docker che sto lanciando
+- `bozzini/docker-nodejs-demo` > nome dell'immagine docker da cui lancio il container
+
+Posso verificare il funzionamento della mia app con un curl:
+
+`curl localhost:3000`
+
+O direttamente da browser.
