@@ -373,7 +373,7 @@ Lista dei branch.
 | `git branch` | Elenco branch locali. In verde e con asterisco il branch corrente |
 | `git branch -r` | Elenco branch remoti. |
 | `git branch -a` | Elenco di tutti i branch, locali e remoti. |
-|`git checkout --track origin/branch_name`| Scaricare localmente un branch remoto. Nel caso di branch creato da Jira, ho dovuto fare `git checkout -b origin/nome-feature-branch` (ma non mi è chiaro perchè) |
+|`git checkout branch_name`| Scaricare localmente un branch remoto. Può essere necessario lanciare prima il comando `git fetch origin` |
 | `git checkout -b newbranch tag`<br>`git push origin tag` | Creare un nuovo branch a partire da un tag e pubblicarlo |
 | `git branch -D branch_name` | Eliminare un branch localmente |
 | `git push --delete origin branch_name` | Eliminare un branch sul remote |
