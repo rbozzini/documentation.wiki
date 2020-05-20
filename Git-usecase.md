@@ -145,19 +145,19 @@ GIT apre un vi in cui propone un messaggio di commit (con description) che può 
 Squashed commit of the following:
 
 commit 8c4c422d1ebe97bf9b0d09f480000d33eb6b448a
-Author: Rossella Bozzini <rossella.bozzini@tasgroup.it>
+Author: Rossella Bozzini
 Date:   Mon May 27 16:52:38 2019 +0200
 
     commit 3
 
 commit 1fe776834202846e4e094a7c8fc0e68be7b9f99b
-Author: Rossella Bozzini <rossella.bozzini@tasgroup.it>
+Author: Rossella Bozzini
 Date:   Mon May 27 16:51:41 2019 +0200
 
     commit 2
 
 commit 6003f9153ebbaeb4fb878464ced733e830acb84f
-Author: Rossella Bozzini <rossella.bozzini@tasgroup.it>
+Author: Rossella Bozzini
 Date:   Mon May 27 16:51:03 2019 +0200
 
     commit 1
