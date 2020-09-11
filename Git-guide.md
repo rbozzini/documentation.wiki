@@ -96,11 +96,16 @@ Oppure si può aggiungere direttamente l'alias nel file `/home/[user]/.gitconfig
 | alias | comando | descrizione |
 | --- | --- | --- |
 | `git staged` | `git ls-files --abbrev --stage` | Elenco file nello stage |
-| `git l` | `git log --oneline --format=format:'%C(yellow)%h%C(reset) %C(magenta)%<(20)%an%C(reset) %C(cyan)%ai%C(reset) %C(yellow)%d%C(reset)  %s'` | History. Opzioni:<br>`git mylog -10`  Mostra i 10 commit più recenti.<br>`git mylog --graph`  Mostra il grafo.<br>`git mylog --name-status`  Visualizza per ogni commit i file coinvolti con il loro stato. |
-| `git in` | git fetch && git log --oneline --format=format:'%C(yellow)%h%C(reset) %C(magenta)%<(20)%an%C(reset) %C(cyan)%ai%C(reset) %C(yellow)%d%C(reset) %s' ..@{u} | Commit presenti su remote e non in locale. Esegue un fetch |
+| `git l` | `log -20 --oneline --no-merges --format=format:'%C(yellow)%h%C(reset) %C(magenta)%<(20)%an%C(reset) %C(cyan)%ai%C(reset) %C(yellow)%d%C(reset)  %s'` | History. Opzioni:<br>`git l -10`  Mostra i 20 commit più recenti (ad esclusione dei merge commit).<br>`git l --graph`  Mostra il grafo.<br>`git l --name-status`  Visualizza per ogni commit i file coinvolti con il loro stato. |
+| `git lt` | `log --oneline --no-merges --format=format:'%C(yellow)%h%C(reset) %C(magenta)%<(20)%an%C(reset) %C(cyan)%ai%C(reset) %C(yellow)%d%C(reset)  %s'` | Come git l ma mostra tutti i commit. |
+| `git lg` | `log --oneline --graph --format=format:'%C(yellow)%h%C(reset) %C(magenta)%<(20)%an%C(reset) %C(cyan)%ai%C(reset) %C(yellow)%d%C(reset)  %s' | Mostra il grafo di tutti i commit (inclusi i merge commit). |
+| `git lm` | `log --oneline --format=format:'%C(yellow)%h%C(reset) %C(magenta)%<(20)%an%C(reset) %C(cyan)%ai%C(reset) %C(yellow)%d%C(reset)  %s' | Mostra tutti i commit (inclusi i merge commit). |
+| `git in` | !git fetch && git log --oneline --format=format:'%C(yellow)%h%C(reset) %C(magenta)%<(20)%an%C(reset) %C(cyan)%ai%C(reset) %C(yellow)%d%C(reset) %s' ..@{u} | Commit presenti su remote e non in locale. Esegue un fetch |
 | `git out` | git log --oneline --format=format:'%C(yellow)%h%C(reset) %C(magenta)%<(20)%an%C(reset) %C(cyan)%ai%C(reset) %C(yellow)%d%C(reset) %s' @{u}.. | Commit in uscita |
 | `git files [hash]` | `git diff-tree --oneline --name-status -r` | Elenco file inclusi in un commit con indicazione dello stato. Es: `git files 126ecfb2` |
-| `git puff` | `git pull --ff-only` | Esegue il pull solo se non presenta conflitti. |
+| `git puff` | `git ls-files --abbrev --stage` | Esegue il pull solo se non presenta conflitti. |
+| `git staged` | `git pull --ff-only` | Mostra i file nell'indice in attesa di commit. |
+| `git c` | `git config --list --show-origin` | Mostra tutte le configurazione di git. |
 
 Alias da aggiungere a `<home>/.gitconfig`
 
